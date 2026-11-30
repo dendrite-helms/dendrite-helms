@@ -1,0 +1,37 @@
+{
+  "dendrite_helms_version": 1,
+  "project": {
+    "id": 1,
+    "name": "Mating Test",
+    "project_number": null,
+    "customer": null,
+    "vehicle_type": null,
+    "company_name": null,
+    "applicable_standard": null,
+    "schema_version": 4,
+    "created_at": "2026-10-07 13:00:04",
+    "modified_at": "2026-10-07T15:02:13"
+  },
+  "sheets": [
+    {
+      "id": 1,
+      "name": "Mating",
+      "sheet_type": "logical",
+      "page_size_name": "A3",
+      "page_width_mm": 420.0,
+      "page_height_mm": 297.0,
+      "order_index": 0,
+      "folder_id": null,
+      "revision": "A",
+      "display_grid_mm": null,
+      "snap_grid_mm": null,
+      "title": null,
+      "drawn_by": null,
+      "checked_by": null,
+      "approved_by": null,
+      "change_note": null,
+      "created_at": "2026-10-07 13:00:04",
+      "modified_at": "2026-10-07 13:00:04"
+    }
+  ]
+}

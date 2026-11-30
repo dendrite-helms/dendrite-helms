@@ -1,0 +1,48 @@
+name: Hand-test results
+description: Results of working through one list in "Test Lists/".
+labels: ["test results"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per test list. Mark each test as in the list:
+        `[x]` works · `[!]` does NOT work (add a note) · `[-]` skipped.
+        Bigger problems can also get their own Bug report.
+  - type: input
+    id: list
+    attributes:
+      label: Test list
+      placeholder: "Device Box Layout - Hand Test List"
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Paste the test IDs with their marks and notes. The failed ones [!] matter most.
+      placeholder: |
+        [x] P1
+        [!] P1b  Note: → the pin jumps back when released near a corner
+        [-] P2
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Version tested
+      description: The output of `git log -1 --format=%h` in your copy, or the date you last pulled.
+  - type: textarea
+    id: general
+    attributes:
+      label: Anything else
+      description: Things that felt confusing, slow or missing, even if no test covers them.

@@ -1,0 +1,970 @@
+{
+  "_format_version": 1,
+  "vehicle_sections": [
+    {
+      "name": "Engine Bay",
+      "order_index": 1
+    },
+    {
+      "name": "Dashboard",
+      "order_index": 2
+    },
+    {
+      "name": "Door – Driver",
+      "order_index": 3
+    },
+    {
+      "name": "Rear",
+      "order_index": 4
+    }
+  ],
+  "harnesses": [
+    {
+      "name": "Engine Harness",
+      "description": "Engine bay main harness",
+      "order_index": 1
+    },
+    {
+      "name": "Body Harness",
+      "description": "Body and door harness",
+      "order_index": 2
+    },
+    {
+      "name": "Dashboard Harness",
+      "description": "Instrument panel harness",
+      "order_index": 3
+    }
+  ],
+  "components": [
+    {
+      "name": "ECU-GENERIC",
+      "component_type": "device",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "ECU-001",
+      "description": "Generic electronic control unit",
+      "attributes": {
+        "designation_prefix": "A",
+        "device_config": 1,
+        "voltage_rating_v": 12,
+        "current_rating_a": 5.0,
+        "ip_rating": "IP54"
+      },
+      "pins": [
+        {
+          "pin_number": "1",
+          "pin_name": "BAT+",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "2",
+          "pin_name": "GND",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "3",
+          "pin_name": "CAN-H",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "4",
+          "pin_name": "CAN-L",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        }
+      ]
+    },
+    {
+      "name": "FUSE-10A-STD",
+      "component_type": "device",
+      "sub_type": null,
+      "manufacturer": "Littelfuse",
+      "part_number": "ATO-10",
+      "description": "Blade fuse, 10A",
+      "attributes": {
+        "designation_prefix": "F",
+        "device_config": 1,
+        "voltage_rating_v": 32,
+        "current_rating_a": 10.0,
+        "ip_rating": ""
+      },
+      "pins": [
+        {
+          "pin_number": "1",
+          "pin_name": "IN",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "2",
+          "pin_name": "OUT",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        }
+      ]
+    },
+    {
+      "name": "RLY-SPDT-12V",
+      "component_type": "device",
+      "sub_type": null,
+      "manufacturer": "Bosch",
+      "part_number": "0332019203",
+      "description": "Micro relay, SPDT, 12V coil",
+      "attributes": {
+        "designation_prefix": "K",
+        "device_config": 1,
+        "voltage_rating_v": 12,
+        "current_rating_a": 30.0,
+        "ip_rating": ""
+      },
+      "pins": [
+        {
+          "pin_number": "30",
+          "pin_name": "Common",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "85",
+          "pin_name": "Coil -",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "86",
+          "pin_name": "Coil +",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "87",
+          "pin_name": "NO",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "87a",
+          "pin_name": "NC",
+          "gender": "unspecified",
+          "pin_type": "signal"
+        }
+      ]
+    },
+    {
+      "name": "DT04-2P",
+      "component_type": "connector",
+      "sub_type": null,
+      "manufacturer": "Deutsch",
+      "part_number": "DT04-2P",
+      "description": "2-way DT receptacle, pin contacts",
+      "attributes": {
+        "num_cavities": 2,
+        "pitch_mm": 5.0,
+        "ip_rating": "IP69K",
+        "gender": "male",
+        "mating_system": "DT"
+      },
+      "pins": [
+        {
+          "pin_number": "1",
+          "pin_name": "Pin 1",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "2",
+          "pin_name": "Pin 2",
+          "gender": "male",
+          "pin_type": "signal"
+        }
+      ]
+    },
+    {
+      "name": "DT06-2S",
+      "component_type": "connector",
+      "sub_type": null,
+      "manufacturer": "Deutsch",
+      "part_number": "DT06-2S",
+      "description": "2-way DT plug, socket contacts",
+      "attributes": {
+        "num_cavities": 2,
+        "pitch_mm": 5.0,
+        "ip_rating": "IP69K",
+        "gender": "female",
+        "mating_system": "DT"
+      },
+      "mates_with": ["DT04-2P"],
+      "pins": [
+        {
+          "pin_number": "1",
+          "pin_name": "Pin 1",
+          "gender": "female",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "2",
+          "pin_name": "Pin 2",
+          "gender": "female",
+          "pin_type": "signal"
+        }
+      ]
+    },
+    {
+      "name": "DT04-4P",
+      "component_type": "connector",
+      "sub_type": null,
+      "manufacturer": "Deutsch",
+      "part_number": "DT04-4P",
+      "description": "4-way DT receptacle, pin contacts",
+      "attributes": {
+        "num_cavities": 4,
+        "pitch_mm": 5.0,
+        "ip_rating": "IP69K",
+        "gender": "male",
+        "mating_system": "DT"
+      },
+      "pins": [
+        {
+          "pin_number": "1",
+          "pin_name": "Pin 1",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "2",
+          "pin_name": "Pin 2",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "3",
+          "pin_name": "Pin 3",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "4",
+          "pin_name": "Pin 4",
+          "gender": "male",
+          "pin_type": "signal"
+        }
+      ]
+    },
+    {
+      "name": "DTM04-8PA",
+      "component_type": "connector",
+      "sub_type": null,
+      "manufacturer": "Deutsch",
+      "part_number": "DTM04-8PA",
+      "description": "8-way DTM receptacle, pin contacts",
+      "attributes": {
+        "num_cavities": 8,
+        "pitch_mm": 3.0,
+        "ip_rating": "IP69K",
+        "gender": "male",
+        "mating_system": "DTM"
+      },
+      "pins": [
+        {
+          "pin_number": "1",
+          "pin_name": "Pin 1",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "2",
+          "pin_name": "Pin 2",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "3",
+          "pin_name": "Pin 3",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "4",
+          "pin_name": "Pin 4",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "5",
+          "pin_name": "Pin 5",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "6",
+          "pin_name": "Pin 6",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "7",
+          "pin_name": "Pin 7",
+          "gender": "male",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "8",
+          "pin_name": "Pin 8",
+          "gender": "male",
+          "pin_type": "signal"
+        }
+      ]
+    },
+    {
+      "name": "TE-MCP-2P",
+      "component_type": "connector",
+      "sub_type": null,
+      "manufacturer": "TE Connectivity",
+      "part_number": "",
+      "description": "2-way MCP connector",
+      "attributes": {
+        "num_cavities": 2,
+        "pitch_mm": 4.0,
+        "ip_rating": "IP67",
+        "gender": "female",
+        "mating_system": "MCP"
+      },
+      "pins": [
+        {
+          "pin_number": "1",
+          "pin_name": "Pin 1",
+          "gender": "female",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "2",
+          "pin_name": "Pin 2",
+          "gender": "female",
+          "pin_type": "signal"
+        }
+      ]
+    },
+    {
+      "name": "TE-MCP-6P",
+      "component_type": "connector",
+      "sub_type": null,
+      "manufacturer": "TE Connectivity",
+      "part_number": "1-1418477-1",
+      "description": "6-way MCP connector",
+      "attributes": {
+        "num_cavities": 6,
+        "pitch_mm": 4.0,
+        "ip_rating": "IP67",
+        "gender": "female",
+        "mating_system": "MCP"
+      },
+      "pins": [
+        {
+          "pin_number": "1",
+          "pin_name": "Pin 1",
+          "gender": "female",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "2",
+          "pin_name": "Pin 2",
+          "gender": "female",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "3",
+          "pin_name": "Pin 3",
+          "gender": "female",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "4",
+          "pin_name": "Pin 4",
+          "gender": "female",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "5",
+          "pin_name": "Pin 5",
+          "gender": "female",
+          "pin_type": "signal"
+        },
+        {
+          "pin_number": "6",
+          "pin_name": "Pin 6",
+          "gender": "female",
+          "pin_type": "signal"
+        }
+      ]
+    },
+    {
+      "name": "SPLICE-0.5to2.5mm²-IS",
+      "component_type": "splice",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "SPLICE-3P",
+      "description": "Insulated crimp splice, 0.5-2.5mm², up to 3 wires",
+      "attributes": {
+        "max_total_cross_section_mm2": 10.0,
+        "max_port_count": 3,
+        "waterproof": false
+      },
+      "pins": []
+    },
+    {
+      "name": "WIRE-0.5mm²-BK",
+      "component_type": "wire",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "FLRY-B-0.5-BK",
+      "description": "0.5mm² FLRY-B single-core, black",
+      "attributes": {
+        "cross_section_mm2": 0.5,
+        "insulation_material": "PVC",
+        "voltage_rating_v": 60,
+        "temperature_rating_c": 105,
+        "outer_diameter_mm": 1.6,
+        "color": "BK"
+      },
+      "pins": []
+    },
+    {
+      "name": "WIRE-1.0mm²-RD",
+      "component_type": "wire",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "FLRY-B-1.0-RD",
+      "description": "1.0mm² FLRY-B single-core, red",
+      "attributes": {
+        "cross_section_mm2": 1.0,
+        "insulation_material": "PVC",
+        "voltage_rating_v": 60,
+        "temperature_rating_c": 105,
+        "outer_diameter_mm": 1.9,
+        "color": "RD"
+      },
+      "pins": []
+    },
+    {
+      "name": "WIRE-1.5mm²-RD",
+      "component_type": "wire",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "FLRY-B-1.5-RD",
+      "description": "1.5mm² FLRY-B single-core, red",
+      "attributes": {
+        "cross_section_mm2": 1.5,
+        "insulation_material": "PVC",
+        "voltage_rating_v": 60,
+        "temperature_rating_c": 105,
+        "outer_diameter_mm": 2.1,
+        "color": "RD"
+      },
+      "pins": []
+    },
+    {
+      "name": "WIRE-1.5mm²-BK",
+      "component_type": "wire",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "FLRY-B-1.5-BK",
+      "description": "1.5mm² FLRY-B single-core, black",
+      "attributes": {
+        "cross_section_mm2": 1.5,
+        "insulation_material": "PVC",
+        "voltage_rating_v": 60,
+        "temperature_rating_c": 105,
+        "outer_diameter_mm": 2.1,
+        "color": "BK"
+      },
+      "pins": []
+    },
+    {
+      "name": "WIRE-2.5mm²-RD",
+      "component_type": "wire",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "FLRY-B-2.5-RD",
+      "description": "2.5mm² FLRY-B single-core, red",
+      "attributes": {
+        "cross_section_mm2": 2.5,
+        "insulation_material": "PVC",
+        "voltage_rating_v": 60,
+        "temperature_rating_c": 105,
+        "outer_diameter_mm": 2.7,
+        "color": "RD"
+      },
+      "pins": []
+    },
+    {
+      "name": "TERM-FE-0.5mm²-WH",
+      "component_type": "terminal",
+      "sub_type": "ferrule",
+      "manufacturer": "Phoenix Contact",
+      "part_number": "AI 0,5-8 WH",
+      "description": "Insulated ferrule, 0.5mm², 8mm sleeve",
+      "attributes": {
+        "crimp_tool_ref": "",
+        "crimp_height_mm": 0.0,
+        "seal_required": false,
+        "extraction_tool_ref": "",
+        "min_cross_section_mm2": 0.35,
+        "max_cross_section_mm2": 0.5
+      },
+      "pins": []
+    },
+    {
+      "name": "TERM-FE-1.0mm²-RD",
+      "component_type": "terminal",
+      "sub_type": "ferrule",
+      "manufacturer": "Phoenix Contact",
+      "part_number": "AI 1-8 RD",
+      "description": "Insulated ferrule, 1.0mm², 8mm sleeve",
+      "attributes": {
+        "crimp_tool_ref": "",
+        "crimp_height_mm": 0.0,
+        "seal_required": false,
+        "extraction_tool_ref": "",
+        "min_cross_section_mm2": 0.5,
+        "max_cross_section_mm2": 1.0
+      },
+      "pins": []
+    },
+    {
+      "name": "TERM-FE-1.5mm²-BK",
+      "component_type": "terminal",
+      "sub_type": "ferrule",
+      "manufacturer": "Phoenix Contact",
+      "part_number": "AI 1,5-8 BK",
+      "description": "Insulated ferrule, 1.5mm², 8mm sleeve",
+      "attributes": {
+        "crimp_tool_ref": "",
+        "crimp_height_mm": 0.0,
+        "seal_required": false,
+        "extraction_tool_ref": "",
+        "min_cross_section_mm2": 1.0,
+        "max_cross_section_mm2": 1.5
+      },
+      "pins": []
+    },
+    {
+      "name": "CONDUIT-NW10-PA6",
+      "component_type": "accessory",
+      "sub_type": "conduit",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "Corrugated conduit NW10, PA6, black (demo data, not a verified part)",
+      "attributes": {
+        "inner_diameter_mm": 10.0,
+        "outer_diameter_mm": 13.0,
+        "catalog_length_mm": 0.0,
+        "bend_radius_mm": 30.0,
+        "conduit_type": "corrugated"
+      },
+      "pins": []
+    },
+    {
+      "name": "CONDUIT-NW13-PA6",
+      "component_type": "accessory",
+      "sub_type": "conduit",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "Corrugated conduit NW13, PA6, black (demo data, not a verified part)",
+      "attributes": {
+        "inner_diameter_mm": 13.0,
+        "outer_diameter_mm": 16.0,
+        "catalog_length_mm": 0.0,
+        "bend_radius_mm": 40.0,
+        "conduit_type": "corrugated"
+      },
+      "pins": []
+    },
+    {
+      "name": "CONDUIT-NW17-PA6",
+      "component_type": "accessory",
+      "sub_type": "conduit",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "Corrugated conduit NW17, PA6, black (demo data, not a verified part)",
+      "attributes": {
+        "inner_diameter_mm": 17.0,
+        "outer_diameter_mm": 21.2,
+        "catalog_length_mm": 0.0,
+        "bend_radius_mm": 50.0,
+        "conduit_type": "corrugated"
+      },
+      "pins": []
+    },
+    {
+      "name": "SLEEVE-SPLIT-13",
+      "component_type": "accessory",
+      "sub_type": "sleeve",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "Split corrugated sleeve 13 mm (demo data, not a verified part)",
+      "attributes": {
+        "inner_diameter_mm": 13.0,
+        "outer_diameter_mm": 15.8,
+        "sleeve_type": "split"
+      },
+      "pins": []
+    },
+    {
+      "name": "TAPE-PVC-19-BK",
+      "component_type": "accessory",
+      "sub_type": "tape",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "PVC insulating tape 19 mm, black (demo data, not a verified part)",
+      "attributes": {
+        "width_mm": 19.0,
+        "thickness_mm": 0.13,
+        "overlap_pct": 50.0,
+        "tape_type": "PVC"
+      },
+      "pins": []
+    },
+    {
+      "name": "TAPE-FABRIC-19-BK",
+      "component_type": "accessory",
+      "sub_type": "tape",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "Fabric harness tape 19 mm, black (demo data, not a verified part)",
+      "attributes": {
+        "width_mm": 19.0,
+        "thickness_mm": 0.3,
+        "overlap_pct": 50.0,
+        "tape_type": "fabric"
+      },
+      "pins": []
+    },
+    {
+      "name": "CLAMP-P-13",
+      "component_type": "accessory",
+      "sub_type": "clamp",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "P-clamp for bundles 10–13 mm, M5 fixing (demo data, not a verified part)",
+      "attributes": {
+        "bundle_min_mm": 10.0,
+        "bundle_max_mm": 13.0,
+        "hole_diameter_mm": 5.3,
+        "material": "steel / EPDM",
+        "fixing_type": "screw"
+      },
+      "pins": []
+    },
+    {
+      "name": "GROMMET-EPDM-20",
+      "component_type": "accessory",
+      "sub_type": "grommet",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "Panel grommet, 10 mm bore, 20 mm hole (demo data, not a verified part)",
+      "attributes": {
+        "inner_diameter_mm": 10.0,
+        "outer_diameter_mm": 20.0,
+        "panel_min_mm": 1.0,
+        "panel_max_mm": 2.0,
+        "material": "EPDM"
+      },
+      "pins": []
+    },
+    {
+      "name": "LABEL-HS-9x25",
+      "component_type": "accessory",
+      "sub_type": "label",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "Heat-shrink marker 9 × 25 mm (demo data, not a verified part)",
+      "attributes": {
+        "width_mm": 9.0,
+        "height_mm": 25.0,
+        "print_type": "heat-shrink"
+      },
+      "pins": []
+    },
+    {
+      "name": "SPL-Y-16-16-16",
+      "component_type": "accessory",
+      "sub_type": "splitter_y",
+      "manufacturer": "Generic",
+      "part_number": "SPL-Y-16-16-16",
+      "description": "TPU Y-splitter for NW13 conduit (OD 16) on all branches (demo data, not a verified part)",
+      "attributes": {
+        "port_a_id_mm": 16.0,
+        "port_b_id_mm": 16.0,
+        "port_c_id_mm": 16.0,
+        "port_a_insert_mm": 15.0,
+        "port_b_insert_mm": 15.0,
+        "port_c_insert_mm": 15.0,
+        "wall_mm": 2.0,
+        "divergence_deg": 30.0,
+        "shore": "95A",
+        "color": "BK",
+        "print_ref": ""
+      },
+      "pins": []
+    },
+    {
+      "name": "SPL-T-16-16-13",
+      "component_type": "accessory",
+      "sub_type": "splitter_t",
+      "manufacturer": "Generic",
+      "part_number": "SPL-T-16-16-13",
+      "description": "TPU T-splitter: NW13 through (OD 16), NW10 branch (OD 13) (demo data, not a verified part)",
+      "attributes": {
+        "port_a_id_mm": 16.0,
+        "port_b_id_mm": 16.0,
+        "port_c_id_mm": 13.0,
+        "port_a_insert_mm": 15.0,
+        "port_b_insert_mm": 15.0,
+        "port_c_insert_mm": 12.0,
+        "wall_mm": 2.0,
+        "shore": "95A",
+        "color": "BK",
+        "print_ref": ""
+      },
+      "pins": []
+    },
+    {
+      "name": "CABLE-2C-0.5mm²",
+      "component_type": "cable",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "2-core cable 0.5 mm², PVC jacket (demo data, not a verified part)",
+      "attributes": {
+        "outer_diameter_mm": 4.8,
+        "core_outer_diameter_mm": 1.6,
+        "core_insulation": "PVC",
+        "temperature_rating_c": 105.0,
+        "voltage_rating_v": 60.0,
+        "twisted_pairs": false,
+        "shield": "none",
+        "drain_wire": false,
+        "jacket_material": "PVC",
+        "jacket_colour": "BK",
+        "jacket_thickness_mm": 0.6,
+        "conductors": [
+          {
+            "no": 1,
+            "colour": "BN",
+            "cross_section_mm2": 0.5
+          },
+          {
+            "no": 2,
+            "colour": "BU",
+            "cross_section_mm2": 0.5
+          }
+        ]
+      },
+      "pins": []
+    },
+    {
+      "name": "CABLE-4C-1.0mm²-S",
+      "component_type": "cable",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "4-core cable 1.0 mm², foil shield, PVC jacket (demo data, not a verified part)",
+      "attributes": {
+        "outer_diameter_mm": 7.6,
+        "core_outer_diameter_mm": 1.9,
+        "core_insulation": "PVC",
+        "temperature_rating_c": 105.0,
+        "voltage_rating_v": 60.0,
+        "twisted_pairs": false,
+        "shield": "foil",
+        "drain_wire": true,
+        "jacket_material": "PVC",
+        "jacket_colour": "BK",
+        "jacket_thickness_mm": 0.6,
+        "conductors": [
+          {
+            "no": 1,
+            "colour": "BN",
+            "cross_section_mm2": 1.0
+          },
+          {
+            "no": 2,
+            "colour": "BU",
+            "cross_section_mm2": 1.0
+          },
+          {
+            "no": 3,
+            "colour": "BK",
+            "cross_section_mm2": 1.0
+          },
+          {
+            "no": 4,
+            "colour": "GY",
+            "cross_section_mm2": 1.0
+          }
+        ]
+      },
+      "pins": []
+    },
+    {
+      "name": "CABLE-2P-0.5mm²-S",
+      "component_type": "cable",
+      "sub_type": null,
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "2 twisted pairs 0.5 mm², foil shield (CAN / sensor) (demo data, not a verified part)",
+      "attributes": {
+        "outer_diameter_mm": 6.2,
+        "core_outer_diameter_mm": 1.6,
+        "core_insulation": "PVC",
+        "temperature_rating_c": 105.0,
+        "voltage_rating_v": 60.0,
+        "twisted_pairs": true,
+        "shield": "foil",
+        "drain_wire": true,
+        "jacket_material": "PVC",
+        "jacket_colour": "BK",
+        "jacket_thickness_mm": 0.6,
+        "conductors": [
+          {
+            "no": 1,
+            "colour": "WH",
+            "cross_section_mm2": 0.5
+          },
+          {
+            "no": 2,
+            "colour": "BN",
+            "cross_section_mm2": 0.5
+          },
+          {
+            "no": 3,
+            "colour": "GN",
+            "cross_section_mm2": 0.5
+          },
+          {
+            "no": 4,
+            "colour": "YE",
+            "cross_section_mm2": 0.5
+          }
+        ]
+      },
+      "pins": []
+    },
+    {
+      "name": "CABLE-HV-1C-35mm²-S",
+      "component_type": "cable",
+      "sub_type": "hv_cable",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "HV single-core 35 mm², braid shield, orange jacket (demo data, not a verified part)",
+      "attributes": {
+        "outer_diameter_mm": 12.6,
+        "core_outer_diameter_mm": 9.2,
+        "core_insulation": "XLPE",
+        "temperature_rating_c": 150.0,
+        "voltage_rating_v": 1000.0,
+        "twisted_pairs": false,
+        "shield": "none",
+        "drain_wire": false,
+        "jacket_material": "Silicone",
+        "jacket_colour": "OG",
+        "jacket_thickness_mm": 1.0,
+        "conductors": [
+          {
+            "no": 1,
+            "colour": "BK",
+            "cross_section_mm2": 35.0
+          }
+        ],
+        "inner_shield": "none",
+        "inner_shield_material": "",
+        "inner_shield_coverage_pct": 0.0,
+        "inner_shield_drain": false,
+        "inner_jacket_material": "XLPE",
+        "inner_jacket_thickness_mm": 0.8,
+        "inner_jacket_colour": "BK",
+        "outer_shield": "braid",
+        "outer_shield_material": "Cu tinned",
+        "outer_shield_coverage_pct": 90.0,
+        "outer_shield_drain": false,
+        "outer_shield_current_a": 120.0,
+        "orange_mandatory": true,
+        "flame_class": "",
+        "nominal_voltage_v": 1000.0,
+        "test_voltage_v": 3500.0,
+        "dc_resistance_mohm_m": 0.54,
+        "capacitance_pf_m": 0.0,
+        "inductance_uh_m": 0.0,
+        "continuous_current_a": 165.0,
+        "peak_current_a": 0.0,
+        "short_circuit_current_ka": 0.0,
+        "hv_safety_class": "B",
+        "standard": "ISO 19642",
+        "oem_spec": ""
+      },
+      "pins": []
+    },
+    {
+      "name": "CABLE-HV-2C-4mm²-S",
+      "component_type": "cable",
+      "sub_type": "hv_cable",
+      "manufacturer": "Generic",
+      "part_number": "",
+      "description": "HV 2-core 4 mm², braid shield, orange jacket (demo data, not a verified part)",
+      "attributes": {
+        "outer_diameter_mm": 11.2,
+        "core_outer_diameter_mm": 4.1,
+        "core_insulation": "XLPE",
+        "temperature_rating_c": 150.0,
+        "voltage_rating_v": 1000.0,
+        "twisted_pairs": false,
+        "shield": "none",
+        "drain_wire": false,
+        "jacket_material": "Silicone",
+        "jacket_colour": "OG",
+        "jacket_thickness_mm": 1.0,
+        "conductors": [
+          {
+            "no": 1,
+            "colour": "BK",
+            "cross_section_mm2": 4.0
+          },
+          {
+            "no": 2,
+            "colour": "RD",
+            "cross_section_mm2": 4.0
+          }
+        ],
+        "inner_shield": "none",
+        "inner_shield_material": "",
+        "inner_shield_coverage_pct": 0.0,
+        "inner_shield_drain": false,
+        "inner_jacket_material": "XLPE",
+        "inner_jacket_thickness_mm": 0.8,
+        "inner_jacket_colour": "BK",
+        "outer_shield": "braid",
+        "outer_shield_material": "Cu tinned",
+        "outer_shield_coverage_pct": 90.0,
+        "outer_shield_drain": false,
+        "outer_shield_current_a": 120.0,
+        "orange_mandatory": true,
+        "flame_class": "",
+        "nominal_voltage_v": 1000.0,
+        "test_voltage_v": 3500.0,
+        "dc_resistance_mohm_m": 4.95,
+        "capacitance_pf_m": 0.0,
+        "inductance_uh_m": 0.0,
+        "continuous_current_a": 40.0,
+        "peak_current_a": 0.0,
+        "short_circuit_current_ka": 0.0,
+        "hv_safety_class": "B",
+        "standard": "ISO 19642",
+        "oem_spec": ""
+      },
+      "pins": []
+    }
+  ]
+}

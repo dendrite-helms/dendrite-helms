@@ -1,0 +1,69 @@
+name: Bug report
+description: Something doesn't work, or works differently than expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Dendrite HELMS! One problem per report, please.
+        If it comes from a hand-test list, put the test ID in the title (e.g. "P1b: pin doesn't snap").
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: The steps, in order, so the problem can be repeated.
+      placeholder: |
+        1. Opened Phase 8/testProject/Phase8c3bDemo.dhelms
+        2. Selected A10 on sheet 2
+        3. Dragged pin 3 to the top edge
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Error messages exactly as shown. Screenshots help a lot; paste them here.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: test_id
+    attributes:
+      label: Test ID (if from a hand-test list)
+      placeholder: "Device Box Layout – P1b"
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: OS version
+      placeholder: "macOS 15.3 / Windows 11 / Ubuntu 24.04"
+  - type: input
+    id: commit
+    attributes:
+      label: Version tested
+      description: The output of `git log -1 --format=%h` in your copy, or the date you last pulled.
+  - type: textarea
+    id: project
+    attributes:
+      label: Project file
+      description: If it happens in a particular project, attach the .dhelms file (zip it first; GitHub doesn't accept .dhelms directly) or name the demo file.
+  - type: textarea
+    id: terminal
+    attributes:
+      label: Terminal output
+      description: Anything printed in the terminal where you started `python app/main.py`.
+      render: text

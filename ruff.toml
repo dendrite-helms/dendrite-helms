@@ -1,0 +1,17 @@
+# Dendrite HELMS — Ruff configuration (lint: `ruff check app tests scripts`).
+# Focused on real faults: pyflakes (F), bugbear (B) and pycodestyle errors.
+# Import order and formatting are not enforced.
+target-version = "py312"
+line-length = 110
+
+[lint]
+select = ["E4", "E7", "E9", "F", "B", "PLE"]
+# Style choices this codebase makes on purpose: one-line `if x: y`, short
+# names (l, x, y), small lambdas, and zip() over pairs of unequal lists.
+ignore = ["E701", "E702", "E731", "E741", "B905"]
+
+[lint.per-file-ignores]
+# pytest fixtures are shared by importing them (F401/F811); test modules put
+# sys.path setup before imports (E402).
+"tests/*" = ["F401", "F811", "E402"]
+"scripts/*" = ["E402"]

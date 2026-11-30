@@ -1,0 +1,51 @@
+# Python virtual environments (rebuilt from requirements.txt; too large for GitHub)
+venv/
+.venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# SQLite working files next to an open project (temporary)
+*.dhelms-shm
+*.dhelms-wal
+*.dhelms-journal
+
+# The old copies' own git history, kept locally (see README → Repository layout)
+.git-local-history/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# The Mac app build (scripts/build_mac_app.sh)
+/build/
+/dist/
+
+# Left out of the public repository (design log §183), kept in the local folder:
+# a manufacturer's 3D model (their copyright) and early code copies
+/STEP samples/
+/dendrite-helms/
+/Phase 0/dendrite-helms/
+/Phase 1/dendrite-helms/
+/Phase 1/files 10.57.21/
+/Phase 1/files.zip
+/Phase 2/*.py
+/Phase 2/files/
+/Phase 2/files.zip
+/Phase 3/*.py
+/Phase 3/*.md
+/Phase 3/files.zip
+/Phase 4/*.py
+/Phase 4/*.md
+/Phase 4/files.zip
+
+# Backups written when an older project file is upgraded
+*.bak
+/Phase

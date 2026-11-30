@@ -1,0 +1,467 @@
+Dendrite HELMS — Phase 11d Proposal: DXF Export and the Company Frame
+(2026-11-15, for discussion — nothing decided or built yet)
+
+It is a big phase, so you don't have to decide it all at once. Part 1 (DXF
+export, points 1–6) can be decided and built first. Part 2 (company frame,
+points 7–12) can wait until you've tested part 1. Below is everything, with
+examples.
+
+The examples use one imaginary project: "Delivery Van", sheet 3 "Power
+Distribution" (A3 logical sheet), connector X1 (a 12-pin Deutsch DT, part
+number DT06-12SA), and harness sheet H1 "Main Harness" (a 2400 × 900 mm
+harness table).
+
+===============================================================================
+PART 1: DXF EXPORT
+===============================================================================
+
+-------------------------------------------------------------------------------
+1. How the DXF is made
+-------------------------------------------------------------------------------
+
+A DXF file is a list of drawing pieces: lines, arcs, circles, texts, filled
+areas. These are called "entities". The question is how Dendrite turns a sheet
+into that list.
+
+A. Capture what the canvas draws
+
+   When Dendrite draws X1 on the screen, it tells Qt things like "a rectangle
+   from here to here, a line, the text X1 at this point". For the PDF, those
+   same instructions go to a PDF file. For A, they would go to a DXF writer
+   instead, and each instruction becomes one DXF entity.
+
+   Example: X1 on screen is a rectangle, 12 pin lines, 12 pin numbers, "X1"
+   and "DT06-12SA". In the DXF it becomes 1 rectangle + 12 lines + 14 texts
+   at exactly the same places.
+
+   Good: the DXF always matches the screen and the PDF, for every item type.
+   When we add a new item type later (11e symbols, for example), it shows up
+   in the DXF on its own.
+
+   Bad: in AutoCAD, X1 is just 27 separate pieces. Clicking it selects one
+   line. Moving the connector means box-selecting all its pieces. CAD can't
+   tell that these pieces are "connector X1, part DT06-12SA".
+
+B. Write each item type from the data
+
+   The DXF export would get its own drawing code: "for a connector, write a
+   block with a rectangle, pins, and attributes". The same goes for wires,
+   splices, ports, labels, segments, wiring tables and so on.
+
+   Good: very clean CAD. X1 is one object with its properties attached.
+
+   Bad: about 15 item types each get a second copy of their drawing code.
+   Every future change to how something looks has to be made twice. If it
+   isn't, the DXF slowly stops matching the PDF. It's about three times the
+   work of A.
+
+C. Capture what the canvas draws, but each item goes into its own block
+   (recommended)
+
+   A "block" in CAD is a named group of entities that acts as one object,
+   like a symbol. An "attribute" is a named value attached to a block, which
+   CAD shows in its properties panel.
+
+   C uses A's capture, but each item's pieces are collected into a block
+   named after the item:
+
+      In AutoCAD after export:
+        click on X1  →  the whole connector is selected (one object)
+        Properties panel:
+           Block name:     X1
+           DESIGNATION:    X1
+           PART_NUMBER:    DT06-12SA
+           COMPONENT:      Deutsch DT 12-pin receptacle
+
+   Good: it looks exactly like the screen, it's one object per item in CAD,
+   and the part data is readable. There's no second drawing code.
+
+   Bad: only "real" items become blocks: connectors, devices, splices, sheet
+   ports, accessories, wiring tables. Wires, segments and net labels stay
+   plain lines and texts on their layer. That is normal in CAD drawings.
+
+-------------------------------------------------------------------------------
+2. Files, menu, where it goes
+-------------------------------------------------------------------------------
+
+File → Export DXF… has a dialog like Export PDF, with "This sheet" or "Chosen
+sheets".
+
+One DXF file per sheet (recommended).
+
+   Exports/
+     Delivery Van – DXF – 2026-11-15/
+        Delivery Van – 3 Power Distribution – 2026-11-15.dxf
+        Delivery Van – 4 Lighting – 2026-11-15.dxf
+        Delivery Van – H1 Main Harness – 2026-11-15.dxf
+        logo.png
+
+A single sheet goes straight into Exports, without the folder.
+
+   Why one per sheet: that's what CAD users and suppliers expect. A board
+   maker gets "H1 Main Harness.dxf" and nothing else.
+
+   Alternative: all sheets in one DXF, each on its own "layout" tab in
+   AutoCAD. One file is tidy, but many CAD viewers and nailboard programs only
+   read the main drawing area. They would see all sheets stacked on top of
+   each other, or only the first one.
+
+Also in the 11c outputs (recommended). A harness's file set (§162 8c) today
+holds the harness PDF, BOM, Wire List and Manufacturing reports. A "DXF" tick
+adds the harness sheet as a 1:1 DXF:
+
+   Exports/Released/V3 – 2026-11-15/
+     Delivery Van – H1 Main Harness/
+        H1 Main Harness – Rev C.pdf
+        H1 Main Harness – Rev C.dxf      ← new
+        H1 BOM.xlsx
+        H1 Wire List.xlsx
+
+   Example of why: a nailboard (harness table) supplier prints the DXF at
+   1:1, glues it to the board, and puts the fixtures and nails on the
+   connector and breakout positions. They usually want DXF, not PDF, because
+   they can measure and move things in it.
+
+DXF is not added to the drawing package; the package stays one PDF for
+reading.
+
+-------------------------------------------------------------------------------
+3. Scale, units, paper
+-------------------------------------------------------------------------------
+
+Scale: this was already decided in §23.
+  - A logical sheet is written in mm exactly as drawn. An A3 sheet is
+    420 × 297 mm in the DXF. The drawing isn't "to scale" because a schematic
+    has no real size, but the frame and title block are exactly A3.
+  - A harness sheet is written at true 1:1. H1's 2400 mm table is 2400 mm in
+    the DXF, and a 350 mm segment measures 350 mm in CAD.
+
+Units:
+  - mm (recommended) as the default. The file says "units = mm", so AutoCAD
+    shows 2400 and not 2400 inches.
+  - inch as a choice in the dialog for US suppliers. Everything is divided by
+    25.4, so the same table is 94.49 in.
+
+DXF version:
+  - R2018 (recommended) as the default: current AutoCAD, BricsCAD, DraftSight
+    and nailboard software read it.
+  - R2013 and R2010 in a drop-down for older CAD at suppliers. Example: a
+    supplier running AutoCAD 2012 can't open an R2018 file, so you'd choose
+    R2010 for them. It costs us nothing extra.
+
+Not recommended: a "paper space" layout. AutoCAD has a drawing area ("model
+space") and separate print layouts ("paper space") with windows into the
+drawing. Writing a print layout too would add complexity for little gain. CAD
+users print from the drawing area by drawing a window around the frame, and
+the frame is already the paper size.
+
+-------------------------------------------------------------------------------
+4. Layers
+-------------------------------------------------------------------------------
+
+A CAD layer is like a transparent sheet that can be shown, hidden, locked or
+coloured separately. Good layers let a CAD user, for example, hide everything
+except the wires.
+
+Layers per item type, from §23, plus two new ones:
+
+   Layer            What goes on it                          Example
+   ---------------  ---------------------------------------  -------------------------------
+   FRAME (new)      frame line, zone strip, zone numbers     the border and "1 2 3 … / A B C …"
+                    and letters
+   TITLE_BLOCK      title block lines and texts, revision    "Power Distribution", "Rev. B"
+                    table
+   SYMBOLS          connectors, devices, splices (logical    X1, K1 relay, SP1
+                    sheets)
+   WIRES            wire lines and wire texts                the line from X1:3 to K1:86,
+                                                             "W12 1.0 RD"
+   NET_LABELS       net labels                               "KL30"
+   SHEET_PORTS      sheet ports and their cross-references   port "→ 4.F8"
+   (new)
+   ANNOTATIONS      free texts and notes                     "Fuse box behind glovebox"
+   SEGMENTS         harness segments (harness sheets)        the 350 mm branch
+   CONNECTORS       connectors on the harness                X1 at the end of the branch
+   SPLICES,         splice and breakout symbols              SP1, breakout B3
+   BREAKOUTS
+   ACCESSORIES      sleeves, tapes, ID tags, grommets        "Sleeve PA 10 mm"
+   WIRING_TABLES    connector wiring tables                  X1's pin table
+   HV_ELEMENTS      HV-specific items                        orange HV connector, HVIL marks
+   DIMENSIONS       segment lengths                          "350" next to a segment
+
+Why FRAME is separate from TITLE_BLOCK: a board maker often hides the frame
+and keeps the harness, and a customer might replace your title block with
+theirs.
+
+Layer names can be renamed in the dialog, saved per project (recommended).
+Example: an OEM's CAD standard says wires go on E_WIRE and symbols on E_SYMB.
+You type those names once in the Delivery Van project's export settings, and
+every export from then on uses them.
+
+Ticks to leave things out (from §23): frame + title block, wiring tables,
+dimensions. Example: the nailboard supplier wants only the harness geometry,
+without the 15 wiring tables.
+
+-------------------------------------------------------------------------------
+5. Colours and line weights
+-------------------------------------------------------------------------------
+
+Colour:
+  - A. As drawn (recommended). Each line keeps its screen colour. Example: a
+    red 1.0 mm² wire is red in AutoCAD, the HV cable is orange, the frame is
+    black. Every layer also gets a default colour, so a CAD user who switches
+    the view to "colour by layer" still sees a sensible picture.
+  - B. By layer only. Everything on WIRES is one colour, everything on
+    SYMBOLS another. That's the "proper CAD" way, but a red wire and a black
+    wire look the same. For a harness drawing that matters, because colour is
+    information.
+  - Plus a "Black and white" tick, the same as for the PDF. Example: a
+    supplier who plots on a monochrome plotter, where light yellow lines would
+    print almost invisible.
+
+Line weight (how thick the lines print):
+  - As drawn (recommended). The canvas pen widths, rounded to the nearest DXF
+    standard weight. DXF only allows fixed weights: 0.13, 0.18, 0.25, 0.35,
+    0.50, 0.70, 1.00 mm and so on. Example: the frame (thick) prints at 0.50,
+    wires at 0.25, zone lines at 0.18.
+  - Uniform. Everything 0.25 mm: simple, the way some board makers want it.
+  - By bundle size (§23 listed this) is not recommended for now. A segment
+    carrying 40 wires would print thicker than one carrying 3. The canvas
+    doesn't do that today, so it would be a new drawing feature, not just a
+    DXF choice. It can come later if a supplier asks.
+
+-------------------------------------------------------------------------------
+6. Text, fills, logo
+-------------------------------------------------------------------------------
+
+Text stays real text (recommended). "X1" is a DXF text with height 2.5 mm,
+searchable and editable in CAD. The font is set to the one the canvas uses. If
+the supplier's computer lacks that font, CAD swaps in a similar one. Example:
+the text may come out up to about 5 % wider, so a long part number could touch
+a line.
+  - Alternative: turning all text into line strokes. It looks exactly the same
+    everywhere, but it can't be searched ("find W12" no longer works) and
+    files get 5–10 times bigger. Not recommended.
+
+Filled shapes (the dot where a wire joins a pin, a splice dot, an HV symbol's
+orange fill) become DXF solid fills. Nothing to decide here, it's just so you
+know.
+
+The logo. DXF can't hold a picture inside the file; it can only point to a
+picture file next to it.
+  - Write logo.png next to the DXF and link to it (recommended). CAD shows the
+    logo as long as both files are sent together. If only the DXF is sent,
+    CAD shows an empty frame where the logo would be.
+  - Alternative: leave the logo out of every DXF. Simpler, but the title
+    block looks incomplete.
+
+===============================================================================
+PART 2: THE COMPANY FRAME
+===============================================================================
+
+The frame is the border around the sheet with the zone strip (1 2 3 … across,
+A B C … down). The title block is the box in the corner with project name,
+sheet number, revision and so on. Today Dendrite draws both itself: ISO 7200
+bottom right (§159) or the bottom strip (§161). Part 2 lets a company's own
+design replace them.
+
+-------------------------------------------------------------------------------
+7. What a company's DXF contains
+-------------------------------------------------------------------------------
+
+A. Title block only
+
+   ┌─1──────2──────3──────4──────5──────6─┐   ← Dendrite's frame and zones
+   A                                      A
+   B                                      B
+   C                     ┌───────────────┐C
+   D                     │ ACME GmbH     │D   ← the company's title block, from DXF
+   │                     │ Title / Rev   │     placed bottom right
+   └─1──────2──────3─────┴───────────────┘
+
+   - One small file works on every sheet size, from A4 to a 6 m harness
+     table.
+   - But the border and zones are still Dendrite's, and many companies'
+     drawing rules prescribe their own border too: line thicknesses, zone
+     spacing, folding marks, a "do not scale" note in the margin.
+
+B. Full frame per paper size
+
+   The company supplies "ACME_A3.dxf", "ACME_A2.dxf", "ACME_A1.dxf" …, each
+   the complete sheet: border, zones and title block.
+   - Exactly the company look.
+   - But a harness table of 2400 × 900 mm isn't a paper size, so it would
+     have no frame at all.
+
+C. Both (recommended)
+
+   The company gives a title block DXF (required) and, optionally, full frames
+   for some paper sizes:
+
+      Sheet size                     What it shows
+      -----------------------------  ---------------------------------------------
+      A3 (ACME_A3.dxf imported)      the company's whole A3 frame
+      A2 (no file)                   Dendrite's frame + the company's title block
+      H1 2400 × 900 harness table    Dendrite's frame + the company's title block
+
+   This is how EPLAN and Zuken E3 handle "forms". You can start with just the
+   title block and add full frames later.
+
+-------------------------------------------------------------------------------
+8. Zones in a company frame
+-------------------------------------------------------------------------------
+
+Sheet port cross-references ("this wire continues on sheet 4, zone F8" =
+"4.F8") come from the zone grid. Dendrite works it out today: about one zone
+per 50 mm, so A3 gets 8 × 6 zones. A company A3 frame might use a different
+grid, say 12 columns × 8 rows. If Dendrite kept counting its own way, the
+reference "4.F8" would point to the wrong box on the company frame.
+
+On import, Dendrite finds the frame's border and asks for the zone count
+(recommended):
+
+   Import Company Frame — ACME_A3.dxf
+     Paper size:     A3 landscape (420 × 297)                       [found]
+     Drawing area:   left 20, top 10, right 410, bottom 287 mm      [found: the inner border]
+     Zones:          columns [12]   rows [8]                        [counted from the frame's numbers, check]
+     Rows lettered:  A B C …, skipping I and O                      [as ISO 5457]
+
+From then on, all port references, "items under the title block" warnings and
+Claude Code's zone answers use ACME's 12 × 8 grid on A3 sheets.
+  - Alternative: draw Dendrite's zones on top of the company frame. Not
+    recommended: there would be two sets of numbers on the border that
+    disagree.
+
+-------------------------------------------------------------------------------
+9. Placeholders
+-------------------------------------------------------------------------------
+
+The company draws its title block in its own CAD program and writes
+placeholders where Dendrite should fill in the values.
+
+Text containing {KEY} (recommended). It works in any CAD program, even the
+simplest. The text can mix placeholders and fixed words:
+
+   In the company's DXF:                On sheet 3 of Delivery Van:
+     {PROJECT}                      →     Delivery Van
+     Drawing no. {PROJECT_NUMBER}   →     Drawing no. DV-2026-014
+     Sheet {SHEET} of {SHEET_COUNT} →     Sheet 3 of 19
+     Rev. {REVISION}                →     Rev. B
+
+The font, size, alignment and colour are the company's own, from the DXF.
+
+AutoCAD attribute definitions too (recommended). Many companies' title blocks
+are already made like this in AutoCAD: an attribute with the tag PROJECT or
+DRAWN_BY. Dendrite accepts those tags as keys, so the company doesn't have to
+redo the title block. The tag names don't need braces: PROJECT_NUMBER works as
+is.
+
+The keys are the title block values we already have:
+
+   Project:         {COMPANY} {PROJECT} {PROJECT_NUMBER} {CUSTOMER}
+                    {VEHICLE_TYPE} {STANDARD}
+   Sheet:           {TITLE} {SHEET} (its number, "3" or "01_A1")
+                    {SHEET_OF} ("3 of 19") {SHEET_COUNT} ("19")
+                    {REVISION} ("B", "B ●", "–") {SCALE} ("1:1" / "NTS")
+                    {SHEET_SIZE} ("A3")
+   People:          {DRAWN_BY} {DRAWN_DATE} {CHECKED_BY} {CHECKED_DATE}
+                    {APPROVED_BY} {APPROVED_DATE}
+   Output:          {STATUS} ("Released", "Changed since B", "Draft")
+                    {PRINT_DATE} (the day of the PDF or print)
+   Revision table:  {REV1} {REV1_DATE} {REV1_CHANGE} {REV1_BY}, {REV2} …
+                    — 1 is the latest
+
+Revision table example: the company drew 4 rows, using {REV1} to {REV4}.
+Sheet 3 has been released A, B, C. Row 1 shows C, row 2 B, row 3 A, and row 4
+stays empty. If there are more releases than rows, the oldest drop off.
+
+Logo: most companies draw their logo into the frame DXF as lines, so nothing
+is needed. If the logo must come from the project (a supplier working for
+several customers), the company draws a rectangle on a layer named LOGO, and
+Dendrite puts the project's logo picture into it.
+
+A value too long for its box. Example: the box for {TITLE} is 60 mm wide and
+the title is "Power Distribution Front Left Including Auxiliary Heater".
+Dendrite first squeezes the text sideways, down to 60 % of its width (still
+readable). If it still doesn't fit, it cuts it: "Power Distribution Front Left
+Includ…". The box width comes from the text's own box width (multi-line text
+has one) or, for plain text, from the title block lines left and right of it.
+
+An unknown key. Example: the company wrote {DRAWING_NO}, which Dendrite
+doesn't know. The import lists it as a warning ("1 unknown placeholder:
+{DRAWING_NO} — did you mean {PROJECT_NUMBER}?"), and the sheet shows
+{DRAWING_NO} in red until the DXF is fixed and imported again.
+
+-------------------------------------------------------------------------------
+10. What the import reads
+-------------------------------------------------------------------------------
+
+Read:
+  - Lines, polylines, arcs, circles, ellipses, and splines (curves, turned
+    into fine polylines)
+  - Text and multi-line text
+  - Blocks, which are taken apart into their pieces
+  - Attributes (point 9)
+  - Solid fills, e.g. a black logo shape
+
+Not read, listed in the import dialog:
+  - Pictures inside the DXF. These are really links to files that won't be
+    there.
+  - Patterned hatches like diagonal lines (solid fills are read).
+  - CAD dimension objects.
+
+   Imported ACME_A3.dxf:  412 lines, 38 texts, 21 placeholders, 1 logo box.
+   Skipped: 2 pictures, 1 hatch pattern (ANSI31).
+
+The original DXF is stored as well. On screen and in the PDF, Dendrite draws
+the frame from what it read. In the DXF export, it writes the company's own
+original pieces, with their own layers, line types and text styles, and the
+placeholders filled. Example: if ACME's frame uses a layer "ACME_FRAME" and
+the font "ISOCPEUR", the exported sheet 3 DXF still has exactly those. The
+company's CAD department will recognise their own frame.
+
+-------------------------------------------------------------------------------
+11. Where it is kept and chosen
+-------------------------------------------------------------------------------
+
+A. In the project only. The frame is stored inside the .dhelms file. Sent to
+   a colleague, it looks identical. But every new project needs the frame
+   imported again.
+
+B. In Preferences only (on your computer). Imported once for all projects.
+   But a colleague opening your project sees the standard title block,
+   because the frame isn't in the file.
+
+C. Both (recommended). The frame is stored in the project, so it travels with
+   the file. Preferences can name a default company frame, which every new
+   project copies in. The project's "Title block layout" setting (§161) gets
+   a third choice:
+
+      Title block layout:  ( ) Standard (ISO 7200, bottom right)
+                           ( ) Bottom strip (20 mm, logo in the middle)
+                           (•) Company frame:  [ACME 2026        ▾]   Import…
+
+   Example: you work as a supplier for two OEMs. Your own company frame is
+   the default for new projects. For the OEM project you import their frame
+   into that project only, and it stays there.
+
+-------------------------------------------------------------------------------
+12. Claude Code
+-------------------------------------------------------------------------------
+
+No new tools (recommended). §156 decided that Claude Code writes no files, so
+it doesn't export DXF and doesn't import frames. It already fills title block
+fields (set_title_block, set_project_fields), and those values appear in the
+company frame's placeholders automatically.
+
+===============================================================================
+TEST FILE
+===============================================================================
+
+Do you have a real company frame or title block DXF from work? It would be
+the best test for points 8–10, because real files always contain surprises.
+If not, I'll draw an "ACME" sample with text placeholders, AutoCAD attributes,
+a 4-row revision table and a full A3 frame.
+
+Answer as before ("2 B, 5 uniform, all else as recommended"). If you'd rather
+go in two rounds, answer points 1–6 now and 7–12 once 11d-1 is built and
+tested.
