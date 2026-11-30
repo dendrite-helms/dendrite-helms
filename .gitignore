@@ -49,3 +49,6 @@ Thumbs.db
 # Backups written when an older project file is upgraded
 *.bak
 /Phase
+
+# Logo drafts (design log §184), kept locally
+/resources/logo/drafts/

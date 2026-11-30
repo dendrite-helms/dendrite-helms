@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
-Draws the Mac app icon (resources/AppIcon.icns): a harness branching like a
-dendrite — one trunk splitting into branches, each ending in a connector.
+Makes the Mac app icon (resources/AppIcon.icns) from the logo's symbol,
+resources/logo/dendrite-symbol.svg (design log §184; drawn by
+scripts/make_logo.py): a harness bundle forking twice like a dendrite.
 
+    venv/bin/python scripts/make_logo.py        (when the logo changed)
     venv/bin/python scripts/make_app_icon.py
 
 Uses macOS's own `iconutil` to pack the sizes into the .icns file.
@@ -18,53 +20,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "resources" / "AppIcon.icns"
+SYMBOL = ROOT / "resources" / "logo" / "dendrite-symbol.svg"
 
-from PySide6.QtCore import QPointF, QRectF, Qt  # noqa: E402
-from PySide6.QtGui import (  # noqa: E402
-    QColor, QGuiApplication, QImage, QLinearGradient, QPainter, QPainterPath, QPen,
-)
+from PySide6.QtCore import QRectF, Qt  # noqa: E402
+from PySide6.QtGui import QGuiApplication, QImage, QPainter  # noqa: E402
+from PySide6.QtSvg import QSvgRenderer  # noqa: E402
 
 
 def draw(size: int) -> QImage:
+    """The symbol at size × size (its tile already sits on the Mac icon grid: 824 of 1024)."""
     img = QImage(size, size, QImage.Format.Format_ARGB32)
     img.fill(Qt.GlobalColor.transparent)
-    s = size / 1024.0
     p = QPainter(img)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    p.scale(s, s)
-
-    # The rounded square of a Mac icon (824 of 1024, centred).
-    tile = QRectF(100, 100, 824, 824)
-    grad = QLinearGradient(tile.topLeft(), tile.bottomRight())
-    grad.setColorAt(0.0, QColor("#1f4e79"))
-    grad.setColorAt(1.0, QColor("#0e2a44"))
-    p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(grad)
-    p.drawRoundedRect(tile, 185, 185)
-
-    # The trunk enters from the lower left and splits.
-    trunk = QPointF(250, 760)
-    split = QPointF(470, 560)
-    ends = [QPointF(760, 300), QPointF(790, 520), QPointF(700, 740), QPointF(520, 280)]
-    wire = QPen(QColor("#e8eef5"), 30, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap,
-                Qt.PenJoinStyle.RoundJoin)
-    p.setPen(wire)
-    p.setBrush(Qt.BrushStyle.NoBrush)
-    p.drawLine(trunk, split)
-    for end in ends:
-        path = QPainterPath(split)
-        mid = QPointF((split.x() + end.x()) / 2, split.y())
-        path.quadTo(mid, end)
-        p.drawPath(path)
-
-    # Connectors: a small housing at each branch end, a splice dot at the split.
-    p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(QColor("#f2a541"))
-    for end in ends:
-        p.drawRoundedRect(QRectF(end.x() - 42, end.y() - 42, 84, 84), 16, 16)
-    p.setBrush(QColor("#e8eef5"))
-    p.drawEllipse(split, 34, 34)
-    p.drawEllipse(trunk, 26, 26)
+    QSvgRenderer(str(SYMBOL)).render(p, QRectF(0, 0, size, size))
     p.end()
     return img
 

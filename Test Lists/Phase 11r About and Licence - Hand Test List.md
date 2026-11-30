@@ -52,6 +52,26 @@ A. ABOUT AND LICENCE
         public, GitHub shows it only to you).
         Note: →
 
+===========================================================================
+L. THE LOGO (§184)
+===========================================================================
+
+[ ] L1  Look at the installed app in Applications, the Dock and Finder.
+        Expected: the new symbol: on a navy tile, a white trunk rising from
+        the bottom, splitting left and right and again into two orange wires
+        up and two blue wires to the sides, each ending in an outlined connector. If the Dock still
+        shows the old one, macOS is caching it: restart the Dock or the Mac.
+        Note: →
+
+[ ] L2  Help → About Dendrite HELMS.
+        Expected: the same new symbol at the top left.
+        Note: →
+
+[ ] L3  Open resources/logo/github-social-preview.png and dendrite-logo.svg
+        (Quick Look: select and press Space).
+        Expected: you are happy with how they look before they go on GitHub.
+        Note: →
+
 ---------------------------------------------------------------------------
 GENERAL REMARKS
 ---------------------------------------------------------------------------

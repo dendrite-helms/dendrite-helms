@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="resources/logo/dendrite-logo-dark.svg">
+    <img src="resources/logo/dendrite-logo.svg" alt="Dendrite HELMS" width="460">
+  </picture>
+</p>
+
 # Dendrite HELMS
 
 **Harness, Electrical Logic Manager and Simulations**
@@ -378,7 +385,8 @@ UI Proposal/          rendered screenshots used for design decisions
 Images/               reference images
 MD files claude/      the design write-up (V8, March 2026; the design log continues it)
                       and the development environment setup guides
-packaging/, resources/  the Mac app build (scripts/build_mac_app.sh) and its icon
+packaging/, resources/  the Mac app build (scripts/build_mac_app.sh), its icon, and the logo
+                      (resources/logo/, drawn by scripts/make_logo.py)
 sample_project.*      a small sample project
 LICENSE               the GNU Affero General Public License v3
 ```
