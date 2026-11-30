@@ -1,0 +1,21 @@
+## Downloads
+
+| File | What it is |
+|---|---|
+| `Dendrite-HELMS-<version>-macos-arm64.dmg` | **The Mac app, built and tried by the maintainer** (Apple Silicon Macs). Added by hand. |
+| `…-macos-arm64-AUTOMATIC-BUILD.dmg` | The Mac app, built automatically by GitHub |
+| `…-windows-x64-AUTOMATIC-BUILD.zip` | Windows: unpack, then start `Dendrite HELMS.exe` |
+| `…-linux-x64-AUTOMATIC-BUILD.tar.gz` | Linux: unpack, then start `Dendrite HELMS` (needs `libxcb-cursor0 libegl1 libgl1`) |
+
+> **⚠ Automatic builds are not tested by hand.** Files marked `AUTOMATIC-BUILD` were
+> built by GitHub from the source code when this version was tagged. Nobody has installed
+> or tried them; they may not start, or parts may not work on your system. Windows and
+> Linux are not tested regularly yet. The programs are not signed: Windows SmartScreen
+> warns on first start ("More info" → "Run anyway"), macOS asks once (System Settings →
+> Privacy & Security → "Open Anyway"). Please report what happens, working or not, under
+> **Issues**: your system, what you did, what you saw.
+
+Installing from the source code (all systems) is described in the README.
+
+Dendrite HELMS is free software under the GNU Affero General Public License v3 or later,
+**without any warranty**.

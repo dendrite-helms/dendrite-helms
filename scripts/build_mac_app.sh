@@ -5,11 +5,12 @@
 #     scripts/build_mac_app.sh
 #
 # Result: dist/Dendrite-HELMS-<version>.dmg  (open it, drag the app to Applications).
-# Needs the project's venv with PyInstaller (venv/bin/pip install -r requirements-build.txt).
+# Needs the project's venv with PyInstaller (venv/bin/pip install -r requirements-build.txt),
+# or PY=<a python with them> scripts/build_mac_app.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-PY=venv/bin/python
+PY=${PY:-venv/bin/python}           # the automatic build (§185) passes its own Python
 VERSION=$($PY -c "from app.utils.constants import APP_VERSION; print(APP_VERSION)")
 APP="dist/Dendrite HELMS.app"
 DMG="dist/Dendrite-HELMS-$VERSION.dmg"
@@ -28,6 +29,9 @@ echo "== Making the disk image"
 STAGE=$(mktemp -d)
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
+if [ "${AUTOMATIC_BUILD:-0}" = "1" ]; then                # GitHub's automatic build (§185): say so in the image
+    cp packaging/AUTOMATIC-BUILD.txt "$STAGE/READ ME FIRST - AUTOMATIC BUILD.txt"
+fi
 rm -f "$DMG"
 hdiutil create -volname "Dendrite HELMS $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
 rm -rf "$STAGE"

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# PyInstaller recipe for the Mac app (Dendrite HELMS.app).
-# Built by scripts/build_mac_app.sh — run that, not this file directly.
+# PyInstaller recipe for Dendrite HELMS: the Mac app (Dendrite HELMS.app, built by
+# scripts/build_mac_app.sh — run that on a Mac), and a folder with the program on
+# Windows and Linux (the automatic builds, .github/workflows/release-builds.yml, §185).
 # ruff: noqa
 import sys
 from pathlib import Path
@@ -48,10 +49,12 @@ exe = EXE(
     argv_emulation=False,
     target_arch=None,
     codesign_identity=None,
+    icon=str(ROOT / "resources" / "AppIcon.ico") if sys.platform == "win32" else None,
 )
 coll = COLLECT(exe, a.binaries, a.datas, name="Dendrite HELMS")
 
-app = BUNDLE(
+if sys.platform == "darwin":
+  app = BUNDLE(
     coll,
     name="Dendrite HELMS.app",
     icon=str(ROOT / "resources" / "AppIcon.icns"),

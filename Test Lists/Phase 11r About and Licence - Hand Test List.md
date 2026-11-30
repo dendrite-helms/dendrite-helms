@@ -72,6 +72,27 @@ L. THE LOGO (§184)
         Expected: you are happy with how they look before they go on GitHub.
         Note: →
 
+===========================================================================
+D. DOWNLOADS (§185) — after the version 0.1.0 release is drafted
+===========================================================================
+
+[ ] D1  On GitHub open Releases → the draft "Dendrite HELMS 0.1.0".
+        Expected: the hand-built Mac .dmg and three automatic builds (macOS
+        .dmg, Windows .zip, Linux .tar.gz), all three named …-AUTOMATIC-BUILD,
+        and the release text with the "not tested by hand" warning.
+        Note: →
+
+[ ] D2  Download the automatic Mac build, open the disk image.
+        Expected: besides the app and the Applications shortcut, a file
+        "READ ME FIRST - AUTOMATIC BUILD.txt" with the warning.
+        Note: →
+
+[ ] D3  (If you have a Windows PC or a Linux machine) download its build,
+        unpack it and start the program.
+        Expected: unknown — that is the point. Note whether it starts, what
+        works, and what does not.
+        Note: →
+
 ---------------------------------------------------------------------------
 GENERAL REMARKS
 ---------------------------------------------------------------------------

@@ -33,11 +33,12 @@ Windows and Linux, and keeps each project in a single SQLite file (`.dhelms`).
 
 - [Where the name comes from](#where-the-name-comes-from)
 - [What it does](#what-it-does)
+- [Downloads](#downloads)
 - [Installation](#installation): [macOS](#macos), [Windows](#windows), [Linux](#linux)
 - [First steps](#first-steps)
 - [For testers](#for-testers)
 - [Terminology](#terminology)
-- [Roadmap](#roadmap)
+- [Roadmap](#roadmap) and [Beyond vehicles](#beyond-vehicles)
 - [Repository layout](#repository-layout)
 - [Development](#development)
 - [Documentation](#documentation)
@@ -103,6 +104,36 @@ current capacity and voltage drop.
 - Sheet tabs and split view, a Properties panel for editing several items or
   wires at once, and Refined and Classic appearance styles.
 - Projects are edited in a working copy, and the file changes only on Save.
+
+## Downloads
+
+Ready-made programs are on the
+[**Releases**](https://github.com/dendrite-helms/dendrite-helms/releases) page,
+one set per version:
+
+| Download | What it is |
+|---|---|
+| `Dendrite-HELMS-<version>-macos-arm64.dmg` | **The Mac app, built and tried by the maintainer** (Apple Silicon Macs, M1 and later) |
+| `…-macos-arm64-AUTOMATIC-BUILD.dmg` | The Mac app, built automatically |
+| `…-windows-x64-AUTOMATIC-BUILD.zip` | Windows: unpack it, then start `Dendrite HELMS.exe` |
+| `…-linux-x64-AUTOMATIC-BUILD.tar.gz` | Linux: unpack it, then start `Dendrite HELMS` |
+
+> **⚠ Automatic builds are not tested by hand.** Every download marked
+> `AUTOMATIC-BUILD` was built by GitHub from the source code when the version
+> was tagged. Nobody has installed or tried that build; it may not start, or
+> parts of it may not work on your system. Windows and Linux are not tested
+> regularly yet. Each one says so again in an `AUTOMATIC-BUILD.txt` file.
+> Please report what happens, working or not, under **Issues** — that is how
+> these builds become tested ones.
+
+The programs are not signed: Windows SmartScreen warns on the first start
+(**More info → Run anyway**), and macOS asks once (see
+[macOS: as an installed app](#macos-as-an-installed-app-dmg)). On Linux, Qt
+needs a few system libraries (Ubuntu / Debian:
+`sudo apt install libxcb-cursor0 libegl1 libgl1`).
+
+To run the newest code, or on a system without a download, install from the
+source code as below.
 
 ## Installation
 
@@ -265,9 +296,10 @@ any work in Claude Code.
 Thank you for helping test Dendrite HELMS! Anyone can: clone the
 repository, run the program and open issues.
 
-**1. Install and run.** Follow [Installation](#installation) for your system.
-Testing on **Windows and Linux** is especially useful, because development
-happens on macOS.
+**1. Install and run.** Take a [download](#downloads) or follow
+[Installation](#installation) for your system. Testing on **Windows and
+Linux** is especially useful, because development happens on macOS: trying an
+automatic build and reporting whether it starts and works already helps.
 
 **2. Get the newest version before each session:**
 
@@ -364,6 +396,20 @@ How-to guide. The most important ones:
 The full phase descriptions are in `docs/design-log.md`, §28; why the order
 changed in November 2026 (AI editing first) is in §143.
 
+### Beyond vehicles
+
+*Ideas for later, not yet planned in detail.* The way Dendrite separates the
+logic (what connects to what) from the physical layout (where the wires run,
+how long they are) fits other kinds of electrical work too:
+
+- **Industrial control:** PLC I/O lists, terminal strips, control cabinet
+  layouts and their wiring.
+- **Building installations:** distribution boards in houses, buildings and
+  factories, single-line diagrams, cable sizing and voltage drop.
+
+Interested in one of these? Open an issue and describe how you would use it.
+That helps decide which direction comes first.
+
 ## Repository layout
 
 ```
@@ -385,8 +431,8 @@ UI Proposal/          rendered screenshots used for design decisions
 Images/               reference images
 MD files claude/      the design write-up (V8, March 2026; the design log continues it)
                       and the development environment setup guides
-packaging/, resources/  the Mac app build (scripts/build_mac_app.sh), its icon, and the logo
-                      (resources/logo/, drawn by scripts/make_logo.py)
+packaging/, resources/  building the programs (scripts/build_mac_app.sh, the automatic builds in
+                      .github/workflows/), the icons, and the logo (resources/logo/, scripts/make_logo.py)
 sample_project.*      a small sample project
 LICENSE               the GNU Affero General Public License v3
 ```

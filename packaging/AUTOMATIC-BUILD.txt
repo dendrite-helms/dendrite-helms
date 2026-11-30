@@ -1,0 +1,24 @@
+DENDRITE HELMS — AUTOMATIC BUILD, NOT TESTED BY HAND
+====================================================
+
+This copy of Dendrite HELMS was built automatically by GitHub from the
+source code when a version was tagged. Nobody has installed or tried this
+particular build by hand. It may not start, or parts of it may not work on
+your system.
+
+  - Windows and Linux are not tested regularly yet: development happens on macOS.
+  - The program is not signed. Windows SmartScreen warns on first start
+    ("More info" -> "Run anyway"); macOS asks once (System Settings ->
+    Privacy & Security -> "Open Anyway").
+  - Linux: Qt needs some system libraries, for example on Ubuntu / Debian
+    "sudo apt install libxcb-cursor0 libegl1 libgl1". Start the program with
+    the "Dendrite HELMS" file inside the folder.
+  - Work on copies of your project files while trying it.
+
+Please report what happens, whether it works or not, under Issues on
+https://github.com/dendrite-helms/dendrite-helms — your system, what you did
+and what you saw (a screenshot helps). Reports like this are how these
+builds become tested ones.
+
+Dendrite HELMS is free software under the GNU Affero General Public License
+v3 or later, WITHOUT ANY WARRANTY. See LICENSE in this folder.
