@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_the_workflow_builds_three_systems_into_a_draft_release():
     flow = (ROOT / ".github" / "workflows" / "release-builds.yml").read_text(encoding="utf-8")
-    for os_name in ("macos-14", "windows-latest", "ubuntu-22.04"):
+    for os_name in ("macos-latest", "windows-latest", "ubuntu-22.04"):
         assert os_name in flow
     assert 'tags: ["v*"]' in flow and "--draft" in flow
     assert flow.count("AUTOMATIC-BUILD") >= 3 and "packaging/AUTOMATIC-BUILD.txt" in flow

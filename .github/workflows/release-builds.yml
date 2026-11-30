@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-latest          # Apple Silicon (macos-14 was retired by GitHub)
             label: macos-arm64
           - os: windows-latest
             label: windows-x64
