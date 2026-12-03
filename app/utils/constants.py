@@ -5,7 +5,7 @@ Dendrite HELMS — application-wide constants.
 
 APP_NAME        = "Dendrite HELMS"
 APP_SUBTITLE    = "Harness, Electrical Logic Manager and Simulations"
-APP_VERSION     = "0.1.0"
+APP_VERSION     = "0.1.1"
 APP_FULL_TITLE  = f"{APP_NAME} — {APP_SUBTITLE}"
 
 PROJECT_EXTENSION   = ".dhelms"

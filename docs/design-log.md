@@ -6703,6 +6703,8 @@ Decided without asking: the table lives in `help_window.py`, and a test fails wh
 - **Tests:** every CONTEXT heading is a heading of its page; F1 by place (no project, logical, Wire tool, harness sheet with the Segment tool — opening Harness Sheets at "Segments and breakout points" —, the Database Editor's Terminal Groups tab, the Navigator's BOM tab, the guide itself); the Help menu's order and keys.
 - **Found by the screenshot check:** the first F1 of a session opened the page at its top — the guide window was scrolled before it was shown and laid out. Now `show_page` shows the window first, and `go_to_heading` scrolls again after the layout (at once, on the next turn of the event loop, and after 60 ms), each time measuring the heading anew and only while the same page is shown.
 
+**Released as 0.1.1 (2026-12-03):** "I will release this time without hand test v0.1.1." `APP_VERSION` 0.1.1; the release notes say what is new and that this version was not tried by hand (the maintainer's Mac app row no longer says "tried"); tag v0.1.1 → the automatic builds' draft release.
+
 ---
 
 *Last updated: 2026-11-30*
