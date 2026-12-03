@@ -55,10 +55,14 @@ This is the groundwork for the How-to guide.
   first; the others show **AI access: off**. (§151)
 - **Exports folder**: the default folder for exports, an `Exports` folder next
   to the project file. (§106)
-- **Guide** (Help menu, F1): the user guide in a window of its own — Getting
+- **Guide** (Help menu): the user guide in a window of its own — Getting
   Started (a tutorial building a trailer lighting harness), the User Guide
   (one chapter per topic, each ending with "Try it"), Keyboard Shortcuts and
-  this Glossary, with a search. The same pages are in `docs/guide/` on
+  this Glossary, with a search.
+- **Help Here** (Help menu, **F1**, or **Cmd+?** on a Mac): the guide at the
+  page and section for where you are — the window, its tab, the sheet's type
+  and the tool that is on (the Wire tool → Drawing wires). Not from a window
+  that blocks the others, such as Release Revision. The same pages are in `docs/guide/` on
   GitHub. (§186)
 - **Example project** (Help → Open Example Project): a copy of an example
   (Trailer Lighting — the Getting Started result — or the full demo), saved

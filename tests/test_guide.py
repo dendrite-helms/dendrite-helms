@@ -93,14 +93,17 @@ def test_the_help_menu(lib):
     win = lib["win"]
     menus = {m.title().replace("&", ""): m for m in win.menuBar().findChildren(QMenu)}
     texts = [a.text() for a in menus["Help"].actions() if not a.isSeparator()]
-    assert texts == ["Getting Started", "User Guide", "Keyboard Shortcuts", "Glossary", "Open Example Project",
-                     "Report a Problem…", "Source Code on GitHub", "About Dendrite HELMS"]
-    assert win._guide_act.shortcut().toString() == "F1"
+    assert texts == ["Getting Started", "User Guide", "Help Here", "Keyboard Shortcuts", "Glossary",
+                     "Open Example Project", "Report a Problem…", "Source Code on GitHub", "About Dendrite HELMS"]
+    from PySide6.QtCore import Qt
+    assert win._help_here_act.shortcuts()[0].toString() == "F1", "F1 first; Cmd+? after it on a Mac"
+    assert win._help_here_act.shortcutContext() == Qt.ShortcutContext.ApplicationShortcut, "from every window"
     assert [a.text() for a in win._example_menu.actions()] == ["Trailer Lighting (tutorial)", "Full demo (everything)"]
     shown = []
-    with patch.object(hw.GuideWindow, "show_page", classmethod(lambda cls, page, parent=None: shown.append(page))):
-        win._guide_act.trigger()
-    assert shown == ["README.md"]
+    with patch.object(hw.GuideWindow, "show_page",
+                      classmethod(lambda cls, page, parent=None, heading="": shown.append(page))):
+        next(a for a in menus["Help"].actions() if a.text() == "User Guide").trigger()
+    assert shown == ["user-guide.md"], "Help → User Guide: the chapters"
 
 
 def test_open_example_opens_a_copy(lib, tmp_path):
@@ -236,4 +239,61 @@ def test_the_revisions_chapters_try_it(lib, tmp_path):
     assert version.version == "V1"
     assert [(ln.name, ln.revision, ln.released) for ln in version.baseline] == [
         ("Trailer lighting", "B", True), ("Trailer harness", "A", False)]
+    project.close_project(save=False)
+
+
+def test_every_f1_place_opens_a_heading_of_its_page():
+    """§186 part 3: each CONTEXT entry names a page of the guide and a heading that page has."""
+    for key, (page, heading) in hw.CONTEXT.items():
+        text = (GUIDE / page).read_text(encoding="utf-8")
+        assert page in {p for _t, p in hw.PAGES}, key
+        if heading:
+            assert any(line.lstrip("#").strip() == heading for line in text.splitlines() if line.startswith("#")), \
+                f"{key}: {page} has no heading '{heading}'"
+
+
+def test_f1_follows_where_you_are(lib, tmp_path):
+    """F1 (Help Here): no project → Getting Started; the sheet's type and tool; the Database Editor's and the
+    Project Navigator's tabs; the guide opens at the heading."""
+    import shutil
+
+    from PySide6.QtWidgets import QApplication
+
+    from app.canvas.sheet_scene import SceneMode
+    from app.models.project import project
+    from app.windows.database_editor import DatabaseEditorWindow
+    from app.windows.project_navigator import ProjectNavigatorWindow
+    win = lib["win"]
+    project.close_project(save=False)
+    assert hw.place_of(win, win) == "no_project"
+    copy = tmp_path / "t.dhelms"
+    shutil.copyfile(EXAMPLES / "Trailer Lighting.dhelms", copy)
+    project.open_project(copy)
+    win._on_project_opened()
+    sheets = {s["name"]: s["id"] for s in project.get_sheets()}
+    win._open_sheet(sheets["Trailer lighting"])
+    assert hw.place_of(win, win) == "logical"
+    win._scene.set_mode(SceneMode.WIRE)
+    assert hw.place_of(win, win) == "logical.wire"
+    win._scene.set_mode(SceneMode.SELECT)
+    win._open_sheet(sheets["Trailer harness"])
+    win._scene.set_mode(SceneMode.SEGMENT)
+    assert hw.place_of(win, win) == "harness.segment"
+    with patch.object(QApplication, "activeWindow", return_value=win):
+        win.help_here()
+    guide = hw.GuideWindow._instance
+    assert guide is not None and guide.current_page == "harness-sheets.md"
+    assert guide.page.textCursor().block().text() == "Segments and breakout points", "opens at the heading"
+    win._scene.set_mode(SceneMode.SELECT)
+    win._open_database_editor()
+    editor = next(w for w in QApplication.topLevelWidgets() if isinstance(w, DatabaseEditorWindow))
+    editor._tabs.setCurrentWidget(editor._tg_panel)
+    assert hw.place_of(editor, win) == "library.terminal_groups"
+    editor.close()
+    win._open_project_navigator()
+    nav = next(w for w in QApplication.topLevelWidgets() if isinstance(w, ProjectNavigatorWindow))
+    nav._tabs.setCurrentIndex(next(i for i in range(nav._tabs.count()) if nav._tabs.tabText(i) == "BOM"))
+    assert hw.place_of(nav, win) == "navigator.bom"
+    nav.close()
+    assert hw.place_of(guide, win) == "guide"
     project.close_project(save=False)

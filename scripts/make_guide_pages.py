@@ -99,7 +99,8 @@ def shortcuts_text(window) -> str:
     rows: dict[str, list[tuple[str, str]]] = {}
     # Qt's standard keys differ by system: said in words.
     standard = {"Undo": "Cmd/Ctrl+Z", "Redo": "Cmd+Shift+Z on a Mac, Ctrl+Y elsewhere",
-                "Quit": "Cmd+Q on a Mac", "Delete Selected": "Delete or Backspace"}
+                "Quit": "Cmd+Q on a Mac", "Delete Selected": "Delete or Backspace",
+                "Help Here": "F1, or Cmd+? on a Mac"}
     for _cid, top, act in commands(window.menuBar()):
         key = act.shortcut().toString() or (act.text().split("\t")[1] if "\t" in act.text() else "")
         name = clean(act.text())

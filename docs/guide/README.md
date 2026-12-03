@@ -5,7 +5,9 @@ manufacturing documents. You draw **what connects to what** on logical sheets,
 lay out the **physical harness** with real lengths on harness sheets, and
 Dendrite produces the BOMs, wire lists and wiring tables.
 
-In the program, this guide is under **Help**; **F1** opens it at any time.
+In the program, this guide is under **Help**. **F1** (or **Cmd+?** on a Mac) opens it
+at the page for what you are doing: on a harness sheet with the Segment tool on,
+it opens Harness Sheets at "Segments and breakout points".
 
 ## Start here
 

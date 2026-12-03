@@ -4,6 +4,10 @@ The User Guide explains Dendrite by topic. Read the chapter for the task in
 front of you; each one ends with **Try it**, a few steps to do in a copy of the
 Trailer Lighting example (**Help → Open Example Project → Trailer Lighting**).
 
+**F1** (or **Cmd+?** on a Mac) opens the chapter for where you are, at the right
+section: the sheet you are on, the tool that is on, or the tab of the Database
+Editor or Project Navigator. **Help → User Guide** opens this page.
+
 New to Dendrite? Start with **[Getting Started](getting-started.md)**, which
 walks through a whole small harness in ten steps.
 

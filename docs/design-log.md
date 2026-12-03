@@ -6683,6 +6683,26 @@ Not built yet: the user decides when the main window's strip is built; the Datab
 - **Try it:** your name in a new sheet's Drawn by (with the note that a shared project carries it in the sheets you drew), Classic and back, Wire Colours, Customize Tool Strip and Reset to Standard.
 - **Part 2 complete:** the User Guide has its nine chapters (`user-guide.md`; `PAGES` in `help_window.py`), 17 pictures made by `scripts/make_guide_pictures.py`, and tests for the chapters (listed, linked, ending with Try it) and for three Try it results (The Library, Revisions; the example's moves). Part 3 (F1 opening the page for where you are) follows after the hand tests.
 
+### Part 3 decided: F1 opens the guide where you are (2026-12-03)
+
+**Asked (user, 2026-12-03):** "Present 3 again before you start building." Five points were presented; answered **"Build part 3"**, taken as all as recommended (no other choice was given).
+
+1. **How closely F1 follows (A):** the active window, the open sheet's type, the tool that is on, and the window's tab — one table: no project → Getting Started; a logical sheet → Drawing and Wiring (Wire tool → Drawing wires; L / P → Nets and Labels' Net labels / Sheet ports; T → Wire types; K → Changing wires; Markup → Markups; placing → Placing items); a harness sheet → Harness Sheets (S / B → Segments and breakout points; X → Splices on segments; A → Accessories; I / P → Connectors and device references); the Database Editor → The Library (Terminal Groups tab → Terminal groups; Symbol Layouts → Symbol layouts); the Project Navigator → Outputs (BOM → The BOM; Warnings → Design rule check; Nets → Nets and Labels' Finding nets; Segments → Harness Sheets' Lists of lengths). Not chosen: B the window and sheet type only; C also what is selected.
+2. **Windows that block the program (A):** Release Revision, Wire Properties … are left out for now: F1 does nothing there (the guide could not be used until the window closed). Not chosen: B open the page when the window closes.
+3. **The right place (A):** the page scrolls to the section's heading; Back returns. Not chosen: B the page's top.
+4. **Help → User Guide (A):** opens the User Guide page with its chapters; F1 opens the page for where you are. Not chosen: B the start page.
+5. **A second key (A):** F1 and Cmd+? (the Mac's help key) both work. Not chosen: B F1 only.
+
+Decided without asking: the table lives in `help_window.py`, and a test fails when a heading it points to is renamed. The key needs a menu command to live in: **Help → Help Here** (F1), so the menu shows the key.
+
+### Built — part 3 (2026-12-03)
+
+- **`help_window.CONTEXT`** (where → page, heading) and **`place_of(active, main)`**: the Guide window → the User Guide page; the Database Editor by its tab; the Project Navigator by its tab; no project; no sheet (Projects and Sheets › Sheets); the open sheet's type and its tool (`SceneMode`), the Markup tool on either sheet type. **`GuideWindow.go_to_heading`**: the heading's block (a Markdown heading, `headingLevel() > 0`) gets the cursor and is scrolled to the top (again once the window has laid the page out); `open_page(…, heading=)`, `show_page(…, heading=)`.
+- **Help menu:** Getting Started, **User Guide** (now the User Guide page), **Help Here** (F1 and the system's help key — Cmd+? on a Mac; an application shortcut, so it works from the Database Editor and the Project Navigator too, and Qt keeps it from boxes that block the windows), Keyboard Shortcuts, Glossary …. `MainWindow.help_here()`.
+- **Guide:** the start page, the User Guide page and the README say what F1 does; Keyboard Shortcuts (regenerated) lists "F1, or Cmd+? on a Mac — Help Here"; glossary entry **Help Here**. CLAUDE.md: a new tool or window also gets its F1 entry.
+- **Tests:** every CONTEXT heading is a heading of its page; F1 by place (no project, logical, Wire tool, harness sheet with the Segment tool — opening Harness Sheets at "Segments and breakout points" —, the Database Editor's Terminal Groups tab, the Navigator's BOM tab, the guide itself); the Help menu's order and keys.
+- **Found by the screenshot check:** the first F1 of a session opened the page at its top — the guide window was scrolled before it was shown and laid out. Now `show_page` shows the window first, and `go_to_heading` scrolls again after the layout (at once, on the next turn of the event loop, and after 60 ms), each time measuring the heading anew and only while the same page is shown.
+
 ---
 
 *Last updated: 2026-11-30*

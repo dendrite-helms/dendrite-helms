@@ -7,8 +7,8 @@ Built on 2026-12-02 (design log §186, part 1). Covered here:
 - Open Example Project
 - Report a Problem
 
-Not covered: the User Guide chapters (part 2) and F1 opening the page for where
-you are (part 3; today F1 opens the start page).
+Part 2 (the User Guide chapters) and part 3 (F1 opening the guide where you
+are) were added later, as sections at the end.
 
 ---------------------------------------------------------------------------
 HOW TO MARK
@@ -33,14 +33,16 @@ M. THE HELP MENU AND THE GUIDE WINDOW
 ===========================================================================
 
 [ ] M1  Open the Help menu.
-        Expected: Getting Started, User Guide (F1), Keyboard Shortcuts, Glossary,
-        then Open Example Project ▸, then Report a Problem…, Source Code on
+        Expected: Getting Started, User Guide, Help Here (F1), Keyboard
+        Shortcuts, Glossary, then Open Example Project ▸, then Report a Problem…, Source Code on
         GitHub. On the Mac, About Dendrite HELMS sits in the app menu.
         Note: →
 
-[ ] M2  Press F1 (on any sheet, or with no project open).
-        Expected: the guide window opens at "Dendrite HELMS Guide", with the
-        contents on the left (Start, Getting Started, Keyboard Shortcuts, Glossary).
+[ ] M2  Help → User Guide.
+        Expected: the guide window opens at the User Guide page, with the
+        contents on the left (Start, Getting Started, User Guide and its
+        chapters, Keyboard Shortcuts, Glossary). (Changed with part 3: F1 now
+        opens the page for where you are — section F.)
         Note: →
 
 [ ] M3  Click through the contents, and a link inside a page (for example
@@ -304,6 +306,49 @@ P. USER GUIDE, CHAPTER 9: PREFERENCES (added 2026-12-03)
         Expected: nine chapters in the contents and on the User Guide page;
         searching for a word (e.g. "terminal group") finds it in several
         chapters.
+        Note: →
+
+===========================================================================
+F. F1 OPENS THE GUIDE WHERE YOU ARE (part 3, added 2026-12-03)
+===========================================================================
+
+Use a copy of the Trailer Lighting example. On a Mac keyboard, F1 may need
+the fn key; Cmd+? (Cmd+Shift+/) does the same.
+
+[ ] F1  Open the Help menu.
+        Expected: Getting Started, User Guide, Help Here (with F1), Keyboard
+        Shortcuts, Glossary … User Guide opens the page with the nine
+        chapters.
+        Note: →
+
+[ ] F2  On "Trailer lighting", no tool on: press F1. Then press W (Wire
+        tool) and press F1 again.
+        Expected: first Drawing and Wiring at its top; then the same chapter
+        at "Drawing wires".
+        Note: →
+
+[ ] F3  On "Trailer harness", press S (Segment tool), then F1. Esc, press
+        A (Accessory: choose one, or cancel the list), F1.
+        Expected: Harness Sheets at "Segments and breakout points", then at
+        "Accessories".
+        Note: →
+
+[ ] F4  Open the Database Editor, click its Terminal Groups tab, press F1.
+        Then the Project Navigator's BOM tab, F1.
+        Expected: The Library at "Terminal groups: terminals chosen for you";
+        Outputs at "The BOM".
+        Note: →
+
+[ ] F5  Press Cmd+? instead of F1 in one of the places above.
+        Expected: the same as F1.
+        Note: →
+
+[ ] F6  Open Sheet → Release Revision… and press F1 while it is open.
+        Expected: nothing happens (as decided); after closing it, F1 works.
+        Note: →
+
+[ ] F7  Close the project (File → Close Project) and press F1.
+        Expected: Getting Started.
         Note: →
 
 ---------------------------------------------------------------------------

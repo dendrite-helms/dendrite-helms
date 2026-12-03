@@ -16,7 +16,8 @@ The words Dendrite uses, and what each one means. See also [Getting Started](get
 - **Start Window**: the list of recent projects shown at startup (File → Start Window…).
 - **Open Project in New Window** (File, Ctrl+Shift+O): opens another project beside the one already open, in a window of its own. Each window is a separate Dendrite with its own Save, Undo and unsaved-changes mark; on macOS the Dock shows each one. Claude Code reads the window that started first; the others show **AI access: off**.
 - **Exports folder**: the default folder for exports, an `Exports` folder next to the project file.
-- **Guide** (Help menu, F1): the user guide in a window of its own — Getting Started (a tutorial building a trailer lighting harness), the User Guide (one chapter per topic, each ending with "Try it"), Keyboard Shortcuts and this Glossary, with a search. The same pages are in `docs/guide/` on GitHub.
+- **Guide** (Help menu): the user guide in a window of its own — Getting Started (a tutorial building a trailer lighting harness), the User Guide (one chapter per topic, each ending with "Try it"), Keyboard Shortcuts and this Glossary, with a search.
+- **Help Here** (Help menu, **F1**, or **Cmd+?** on a Mac): the guide at the page and section for where you are — the window, its tab, the sheet's type and the tool that is on (the Wire tool → Drawing wires). Not from a window that blocks the others, such as Release Revision. The same pages are in `docs/guide/` on GitHub.
 - **Example project** (Help → Open Example Project): a copy of an example (Trailer Lighting — the Getting Started result — or the full demo), saved where you choose and opened; the example itself stays as it is.
 - **Report a Problem…** (Help menu): opens a new problem report on GitHub with the Dendrite version and the system filled in.
 

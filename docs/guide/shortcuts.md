@@ -86,4 +86,4 @@
 
 | Key | Command |
 |---|---|
-| F1 | User Guide |
+| F1, or Cmd+? on a Mac | Help Here |

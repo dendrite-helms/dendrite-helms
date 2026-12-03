@@ -774,16 +774,25 @@ class MainWindow(QMainWindow):
 
         # ── Help: About (§183; on the Mac it sits in the app menu) and the source ──
         help_menu = mb.addMenu("&Help")
-        # The guide (§186): its pages open in the guide window; F1 opens it at any time.
-        for text, page, key in (("Getting Started", "getting-started.md", None), ("User Guide", "README.md", "F1"),
-                                ("Keyboard Shortcuts", "shortcuts.md", None), ("Glossary", "glossary.md", None)):
+        # The guide (§186): its pages open in the guide window. Help Here (F1, or Cmd+? on a Mac) opens the
+        # page for where you are, from any of Dendrite's windows (part 3) — not from a box that blocks them.
+        for text, page in (("Getting Started", "getting-started.md"), ("User Guide", "user-guide.md")):
             act = QAction(text, self)
-            if key:
-                act.setShortcut(key)
             act.triggered.connect(lambda _c=False, pg=page: self.open_guide(pg))
             help_menu.addAction(act)
-            if key:
-                self._guide_act = act
+        self._help_here_act = QAction("Help Here", self)
+        keys = [QKeySequence("F1")] + [k for k in QKeySequence.keyBindings(QKeySequence.StandardKey.HelpContents)
+                                       if k != QKeySequence("F1")]
+        self._help_here_act.setShortcuts(keys)
+        self._help_here_act.setShortcutContext(Qt.ShortcutContext.ApplicationShortcut)
+        self._help_here_act.setToolTip("The guide at the page for where you are: this window, its tab, the "
+                                       "sheet and the tool that is on")
+        self._help_here_act.triggered.connect(self.help_here)
+        help_menu.addAction(self._help_here_act)
+        for text, page in (("Keyboard Shortcuts", "shortcuts.md"), ("Glossary", "glossary.md")):
+            act = QAction(text, self)
+            act.triggered.connect(lambda _c=False, pg=page: self.open_guide(pg))
+            help_menu.addAction(act)
         help_menu.addSeparator()
         self._example_menu = help_menu.addMenu("Open Example Project")
         for text, name in EXAMPLES:
@@ -808,6 +817,14 @@ class MainWindow(QMainWindow):
         """Help → the guide window at that page (§186)."""
         from app.windows.help_window import GuideWindow
         GuideWindow.show_page(page, self)
+
+    def help_here(self) -> None:
+        """Help → Help Here (F1, Cmd+?): the guide at the page and heading for where the user is (§186 part 3)."""
+        from PySide6.QtWidgets import QApplication
+
+        from app.windows import help_window as hw
+        page, heading = hw.CONTEXT[hw.place_of(QApplication.activeWindow() or self, self)]
+        hw.GuideWindow.show_page(page, self, heading)
 
     def open_example(self, file_name: str) -> None:
         """Help → Open Example Project ▸: a copy of the example, saved where the user chooses, then opened."""
