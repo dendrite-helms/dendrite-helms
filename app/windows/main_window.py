@@ -15,6 +15,7 @@ Phase 4 additions:
 
 from __future__ import annotations
 
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -39,6 +40,23 @@ from app.windows.panels.sheet_list_panel import SheetListPanel
 from app.windows.sheet_area import (
     LAYOUT_SINGLE, LAYOUT_TITLES, SPLIT_TARGETS, SheetArea, SheetPane, SheetView,
 )
+
+# Help → Open Example Project ▸ (§186): (menu text, file in resources/examples)
+EXAMPLES = [("Trailer Lighting (tutorial)", "Trailer Lighting.dhelms"), ("Full demo (everything)", "Full Demo.dhelms")]
+
+
+def problem_report_url(source_url: str, version: str, system: str, platform_module) -> str:
+    """A new GitHub problem report (the bug form) with Dendrite's version and the system filled in."""
+    from urllib.parse import urlencode
+    if system == "darwin":
+        os_name, os_version = "macOS", f"macOS {platform_module.mac_ver()[0]}"
+    elif system.startswith("win"):
+        os_name, os_version = "Windows", f"Windows {platform_module.release()}"
+    else:
+        os_name, os_version = "Linux", f"Linux {platform_module.release()}"
+    query = urlencode({"template": "bug_report.yml", "os": os_name, "os_version": os_version,
+                       "commit": f"Dendrite HELMS {version}"})
+    return f"{source_url}/issues/new?{query}"
 
 
 class MainWindow(QMainWindow):
@@ -756,15 +774,76 @@ class MainWindow(QMainWindow):
 
         # ── Help: About (§183; on the Mac it sits in the app menu) and the source ──
         help_menu = mb.addMenu("&Help")
+        # The guide (§186): its pages open in the guide window; F1 opens it at any time.
+        for text, page, key in (("Getting Started", "getting-started.md", None), ("User Guide", "README.md", "F1"),
+                                ("Keyboard Shortcuts", "shortcuts.md", None), ("Glossary", "glossary.md", None)):
+            act = QAction(text, self)
+            if key:
+                act.setShortcut(key)
+            act.triggered.connect(lambda _c=False, pg=page: self.open_guide(pg))
+            help_menu.addAction(act)
+            if key:
+                self._guide_act = act
+        help_menu.addSeparator()
+        self._example_menu = help_menu.addMenu("Open Example Project")
+        for text, name in EXAMPLES:
+            act = self._example_menu.addAction(text)
+            act.triggered.connect(lambda _c=False, n=name: self.open_example(n))
+        help_menu.addSeparator()
+        report_act = QAction("Report a Problem…", self)
+        report_act.setToolTip("A new problem report on GitHub, with your Dendrite version and system filled in")
+        report_act.triggered.connect(self._report_problem)
+        help_menu.addAction(report_act)
+        source_act = QAction("Source Code on GitHub", self)
+        source_act.setToolTip("Dendrite HELMS is free software (GNU AGPLv3): its source code")
+        source_act.triggered.connect(self._open_source_page)
+        help_menu.addAction(source_act)
         about_act = QAction("About Dendrite HELMS", self)
         about_act.setMenuRole(QAction.MenuRole.AboutRole)
         about_act.triggered.connect(self._show_about)
         help_menu.addAction(about_act)
         self._about_act = about_act
-        source_act = QAction("Source Code on GitHub", self)
-        source_act.setToolTip("Dendrite HELMS is free software (GNU AGPLv3): its source code")
-        source_act.triggered.connect(self._open_source_page)
-        help_menu.addAction(source_act)
+
+    def open_guide(self, page: str = "README.md") -> None:
+        """Help → the guide window at that page (§186)."""
+        from app.windows.help_window import GuideWindow
+        GuideWindow.show_page(page, self)
+
+    def open_example(self, file_name: str) -> None:
+        """Help → Open Example Project ▸: a copy of the example, saved where the user chooses, then opened."""
+        import shutil
+
+        from app.windows.help_window import guide_dir
+        source = guide_dir().parent.parent / "resources" / "examples" / file_name
+        if not source.is_file():
+            QMessageBox.warning(self, "Open Example Project", f"The example {file_name} is not in this copy of "
+                                "Dendrite.")
+            return
+        docs = Path.home() / "Documents"
+        start = (docs if docs.is_dir() else Path.home()) / f"{source.stem} (example){source.suffix}"
+        target, _ = QFileDialog.getSaveFileName(self, "Save a Copy of the Example", str(start), PROJECT_FILTER)
+        if not target:
+            return
+        target_path = Path(target)
+        if target_path.suffix != source.suffix:
+            target_path = target_path.with_suffix(source.suffix)
+        if not self._close_project_interactive():
+            return
+        shutil.copyfile(source, target_path)
+        self._open_project_file(target_path)
+        self.statusBar().showMessage(f"A copy of the example, saved as {target_path.name} — the example "
+                                     "itself stays as it is.", 10000)
+
+    def _report_problem(self) -> None:
+        """Help → Report a Problem…: GitHub's problem report, with the version and system filled in."""
+        import platform
+
+        from PySide6.QtCore import QUrl
+        from PySide6.QtGui import QDesktopServices
+
+        from app.utils.constants import APP_VERSION
+        from app.windows.dialogs.about_dialog import SOURCE_URL
+        QDesktopServices.openUrl(QUrl(problem_report_url(SOURCE_URL, APP_VERSION, sys.platform, platform)))
 
     def _show_about(self) -> None:
         from app.windows.dialogs.about_dialog import AboutDialog

@@ -15,6 +15,8 @@ from app.utils.constants import APP_NAME, APP_VERSION  # noqa: E402
 datas = [
     (str(ROOT / "seeds" / "components.json"), "seeds"),
     (str(ROOT / "LICENSE"), "."),                       # Help → About → Licence… (§183)
+    (str(ROOT / "docs" / "guide"), "docs/guide"),         # the guide window's pages and pictures (§186)
+    (str(ROOT / "resources" / "examples"), "resources/examples"),   # Help → Open Example Project
     (str(ROOT / "app" / "windows" / "panels" / "model_view.qml"), "app/windows/panels"),
 ]
 datas += collect_data_files("reportlab")            # its fonts (PDF export)

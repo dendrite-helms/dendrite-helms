@@ -247,6 +247,11 @@ backup copy (`<name>.dhelms.vN.bak`) is written next to it first.
 
 ## First steps
 
+The **user guide** is in the program under **Help** (F1), and on GitHub in
+[`docs/guide/`](docs/guide/README.md): [Getting Started](docs/guide/getting-started.md)
+builds a small trailer lighting harness step by step, and **Help → Open Example
+Project** opens the finished result. In short:
+
 1. Start the program. The **Start Window** lists recent projects. Choose
    **New Project** (or open one of the demos under `Phase 8/testProject/`,
    for example `Phase8c3bDemo.dhelms`).
