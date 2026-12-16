@@ -138,6 +138,44 @@ def test_split_wire_here_on_a_straight_wire(win):
     assert (t1.wire_type_id, t1.harness_source) == (t2.wire_type_id, t2.harness_source)
 
 
+@pytest.mark.parametrize("off", [0.06, 0.3, -0.9])
+def test_split_wire_here_beside_the_centre_line(win, monkeypatch, off):
+    """§187: wherever the menu offers it (1 mm to either side), the wire is split, on its own line."""
+    import PySide6.QtWidgets as qw
+    from PySide6.QtCore import QEvent, QPoint, QPointF
+
+    class Menu(qw.QMenu):
+        def exec(self, *_args):
+            return next(a for a in self.actions() if a.text() == "Split Wire Here")
+    monkeypatch.setattr(qw, "QMenu", Menu)
+    win._open_sheet(win.ids["logical"])
+    seg = next(w.segment for w in _wires(win) if w.segment.connection_id == win.ids["w12"])
+    a, b = seg.points[0], seg.points[-1]
+    assert len(seg.points) == 2 and a.y == b.y, "a straight, level wire"
+    before = len(_wires(win))
+    event = qw.QGraphicsSceneContextMenuEvent(QEvent.Type.GraphicsSceneContextMenu)
+    event.setScenePos(QPointF(a.x + 30, a.y + off))
+    event.setScreenPos(QPoint(5, 5))
+    win._scene.contextMenuEvent(event)
+    assert len(_wires(win)) == before + 1
+    first = next(w.segment for w in _wires(win) if w.segment.points[0] == a)
+    assert first.points[-1].y == a.y, "still straight"
+    assert abs(first.points[-1].x - (a.x + 30 - nq.SPLIT_GAP_MM / 2)) < 1e-6, "the gap is centred on the click"
+
+
+def test_split_takes_the_leg_clicked_and_refuses_far_away(win):
+    win._open_sheet(win.ids["logical"])
+    seg = next(w.segment for w in _wires(win) if w.segment.connection_id == win.ids["w12"])
+    a = seg.points[0]
+    corner, end = Point(a.x + 20, a.y), Point(a.x + 20, a.y + 40)
+    nq.update_wire_segment_points(seg.id, [a, corner, end])
+    assert nq.split_wire_gap(seg.id, a.x + 25, a.y + 15) is None, "not on the wire"
+    new_id = nq.split_wire_gap(seg.id, a.x + 20.7, a.y + 15)      # right of the second, upright leg
+    parts = {s.id: s.points for s in nq.get_wire_segments_for_sheet(win.ids["logical"])}
+    assert parts[seg.id] == [a, corner, Point(a.x + 20, a.y + 14)]
+    assert parts[new_id] == [Point(a.x + 20, a.y + 16), end]
+
+
 def test_split_wires_along_a_line(win):
     win._open_sheet(win.ids["logical"])
     xs = [p.x for w in _wires(win) for p in w.segment.points]

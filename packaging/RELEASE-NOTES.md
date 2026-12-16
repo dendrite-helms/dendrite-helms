@@ -1,18 +1,21 @@
-## What's new in 0.1.1
+## What's new in 0.1.2
 
-**The Dendrite guide**, in the program under **Help** and on GitHub in `docs/guide/`:
+**A crosshair that follows the mouse pointer**, to see whether items line up: press
+**C**, or use **View → Crosshair** or its button on the tool strip. Two thin lines run
+across the whole sheet window, in steps of the snap grid, on logical and harness sheets.
+**View → Crosshair Look** sets their colour and thickness. They are never printed or
+exported.
 
-- **Getting Started**: a small trailer lighting harness in ten steps, from an empty
-  project to its BOM. **Help → Open Example Project** opens the finished result.
-- **The User Guide**: nine chapters (projects and sheets, the library, drawing and
-  wiring, nets and labels, harness sheets, outputs, revisions, Claude Code,
-  preferences), each ending with "Try it".
-- **F1** (or **Cmd+?** on a Mac) opens the guide at the page for what you are doing.
-- **Keyboard Shortcuts**, the **Glossary**, a search over every page, and **Help →
-  Report a Problem…**, which opens a problem report with your version and system
-  filled in.
+**Fixed**
 
-This version passed the automatic tests but was not tried by hand before release.
+- **Split Wire Here** now works wherever you right-click a wire. Before, it often did
+  nothing unless the click was exactly on the wire's centre line.
+- While you type a **text markup**, the letters F and G and the space now go into the
+  text, instead of fitting the page, switching the grid or moving the sheet.
+- The **markup tools**, once removed from the tool strip, stay away.
+
+The guide (**Help**, or **F1**) covers the changes. Project files are the same as in
+0.1.1. The changes in this version were tried by hand on a Mac.
 
 ## Downloads
 

@@ -64,8 +64,9 @@ Only the look changes; the drawings, prints and exports keep their content.
 ## The tool strip
 
 The row of icons under the menus holds File and Edit commands, the drawing
-tools of the open sheet, Rule Check and Export PDF, the Database Editor and
-the Project Navigator. A tool's button stays pressed while the tool is on.
+tools of the open sheet, the markup tools, the Crosshair, Rule Check and
+Export PDF, the Database Editor and the Project Navigator. A tool's button
+stays pressed while the tool is on, the Crosshair's while it is shown.
 
 - **View → Customize Tool Strip…**: choose a command under **Available
   commands** (by menu) and click **Add →**; **← Remove** takes one off; **▲**
@@ -82,6 +83,9 @@ These **View** switches are remembered on this computer:
 - **Snap to Wire Ends** and **Snap to Wire Middles (T-junctions)**: what the
   Wire tool snaps to (see [Drawing and
   Wiring](drawing-and-wiring.md#drawing-wires)).
+- **Crosshair** (**C**): thin lines across the sheet that follow the pointer
+  (see [Projects and Sheets](projects-and-sheets.md#moving-around-a-sheet)).
+  **Crosshair Look** sets their colour and thickness.
 - **Wire Colours**: draws each wire in its wire type's colour (BK, RD, WH …)
   on logical sheets, with a thin dark edge. Prints and PDFs follow.
 - **Sheet Layout**: one sheet, left and right, top and bottom, or four

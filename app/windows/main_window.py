@@ -23,7 +23,7 @@ from PySide6.QtCore import QEvent, QPointF, Qt, QTimer
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence
 from PySide6.QtWidgets import (
     QDockWidget, QFileDialog, QLabel, QMainWindow,
-    QMessageBox, QStatusBar,
+    QMenu, QMessageBox, QStatusBar,
 )
 
 from app.utils.settings import app_settings
@@ -468,6 +468,18 @@ class MainWindow(QMainWindow):
         toggle_grid_act = QAction("Toggle Grid\tG", self)
         toggle_grid_act.triggered.connect(self._toggle_grid)
         view_menu.addAction(toggle_grid_act)
+
+        from app.canvas import crosshair
+        self._crosshair_act = QAction("Crosshair\tC", self)
+        self._crosshair_act.setCheckable(True)
+        self._crosshair_act.setChecked(crosshair.enabled())
+        self._crosshair_act.setToolTip(
+            "Thin lines across the sheet that follow the mouse pointer, on the snap grid, to see whether "
+            "items line up. Never printed or exported. Remembered on this computer.")
+        self._crosshair_act.toggled.connect(self._toggle_crosshair)
+        view_menu.addAction(self._crosshair_act)
+        look_menu = view_menu.addMenu("Crosshair Look")
+        self._build_crosshair_look(look_menu.addMenu("Colour"), look_menu.addMenu("Thickness"))
 
         self._wire_end_snap_act = QAction("Snap to Wire Ends", self)
         self._wire_end_snap_act.setCheckable(True)
@@ -2007,6 +2019,7 @@ class MainWindow(QMainWindow):
         canvas.ctrl_click_instance.connect(self._on_canvas_ctrl_click)
         canvas.ctrl_click_segment.connect(self._on_canvas_ctrl_click_segment)
         canvas.ctrl_click_wire.connect(self._on_canvas_ctrl_click_wire)
+        canvas.crosshair_key.connect(self._crosshair_act.toggle)
         if self._device_tree_panel:
             canvas.ctrl_click_accessory.connect(self._device_tree_panel.highlight_accessory)
         if self._device_tree_panel:
@@ -2660,6 +2673,7 @@ class MainWindow(QMainWindow):
         theme.set_style(style)
         for key, act in self._appearance_acts.items():
             act.setChecked(key == style)
+        self._show_crosshair_look()                    # Standard is the look's own colour
         self._sheet_panel.apply_style()
         if self._device_tree_panel:
             self._device_tree_panel.apply_style()
@@ -2686,6 +2700,58 @@ class MainWindow(QMainWindow):
         if self._device_tree_panel:
             self._device_tree_panel.clear_all()
         self.statusBar().showMessage("Highlight cleared.", 3000)
+
+    def _toggle_crosshair(self, on: bool) -> None:
+        """View → Crosshair (§187): every open sheet has it; a preference."""
+        from app.canvas import crosshair
+        crosshair.set_enabled(on)
+        for view in self._views.values():
+            if view.canvas is not None:
+                view.canvas.crosshair.set_on(on)
+
+    def _build_crosshair_look(self, colours: QMenu, widths: QMenu) -> None:
+        """View → Crosshair Look ▸ Colour ▸ / Thickness ▸ (§188)."""
+        from app.canvas import crosshair
+        from app.canvas import markups as mk
+        self._crosshair_colour_acts: dict[str, QAction] = {}
+        self._crosshair_width_acts: dict[str, QAction] = {}
+        colour_group, width_group = QActionGroup(self), QActionGroup(self)
+        for name in crosshair.COLOURS:
+            word = mk.COLOUR_WORDS.get(name, "Standard")
+            act = colours.addAction(word)
+            act.setProperty("strip_id", f"View/Crosshair Colour {word}")
+            act.triggered.connect(lambda _c=False, n=name: self.set_crosshair_look(colour=n))
+            self._crosshair_colour_acts[name] = colour_group.addAction(act)
+        self._crosshair_colour_acts[crosshair.STANDARD].setToolTip("Follows View → Appearance")
+        for name in crosshair.WIDTHS:
+            act = widths.addAction(name.capitalize())
+            act.setProperty("strip_id", f"View/Crosshair {name.capitalize()}")
+            act.triggered.connect(lambda _c=False, n=name: self.set_crosshair_look(width=n))
+            self._crosshair_width_acts[name] = width_group.addAction(act)
+        for act in (*self._crosshair_colour_acts.values(), *self._crosshair_width_acts.values()):
+            act.setCheckable(True)
+        self._show_crosshair_look()
+
+    def _show_crosshair_look(self) -> None:
+        """The menu's ticks and colour squares (Standard's follows the look)."""
+        from app.canvas import crosshair
+        from app.windows.tool_strip import colour_icon
+        for name, act in self._crosshair_colour_acts.items():
+            act.setIcon(colour_icon(crosshair.hex_colour(name)))
+            act.setChecked(name == crosshair.colour_name())
+        for name, act in self._crosshair_width_acts.items():
+            act.setChecked(name == crosshair.width_name())
+
+    def set_crosshair_look(self, colour: str | None = None, width: str | None = None) -> None:
+        """A colour or a thickness chosen: every open sheet shows it; a preference."""
+        from app.canvas import crosshair
+        crosshair.save_look(colour or crosshair.colour_name(), width or crosshair.width_name())
+        self._show_crosshair_look()
+        for view in self._views.values():
+            if view.canvas is not None:
+                view.canvas.crosshair.read_look()
+        if not self._crosshair_act.isChecked():
+            self.statusBar().showMessage("The crosshair is off: press C on a sheet to see it.", 6000)
 
     def _toggle_wire_colours(self, on: bool) -> None:
         """View → Wire Colours (§170): every open logical sheet shows it."""
@@ -4775,7 +4841,7 @@ class MainWindow(QMainWindow):
         from app.database import net_queries as nq
         new_id = nq.split_wire_gap(segment_id, x, y)
         if new_id is None:
-            self.statusBar().showMessage("Too near the wire's end to split it there.", 6000)
+            self.statusBar().showMessage("The wire was not split: right-click on the wire itself.", 6000)
             return
         self._after_splits([segment_id], [new_id])
         self.statusBar().showMessage("Wire split in two: the same net and properties, the second part a "

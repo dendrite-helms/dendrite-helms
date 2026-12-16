@@ -310,12 +310,14 @@ def test_a_strip_customized_before_gets_the_group_once(lib):
     qs = app_settings("ToolStrip")
     qs.setValue("items", ["File/Save", ts.SEPARATOR, ts.DRAWING, ts.SEPARATOR, "Edit/Undo"])
     qs.remove("markup_offered")
+    qs.remove("crosshair_offered")                # nor the Crosshair button yet (§187): it follows the group
     assert ts.saved_items() == ["File/Save", ts.SEPARATOR, ts.DRAWING, ts.SEPARATOR, ts.MARKUP, ts.SEPARATOR,
-                                "Edit/Undo"]
+                                ts.CROSSHAIR, ts.SEPARATOR, "Edit/Undo"]
     ts.save_items(["File/Save"])
     assert ts.saved_items() == ["File/Save"], "removed again, it stays away"
     qs.remove("items")
     qs.remove("markup_offered")
+    qs.remove("crosshair_offered")
 
 
 # ── Released sheets, Claude Code ────────────────────────────────────────────

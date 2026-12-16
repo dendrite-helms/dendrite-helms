@@ -18,6 +18,7 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import QApplication, QGraphicsView, QWidget
 
+from app.canvas.crosshair import Crosshair
 from app.canvas.sheet_scene import SheetScene
 from app.utils.constants import (
     COLOR_MINIMAP_VIEWPORT,
@@ -232,6 +233,7 @@ class SheetCanvas(QGraphicsView):
     ctrl_click_wire       = Signal(int)           # wire (wire_segments id) on Ctrl+click
     ctrl_click_accessory  = Signal(int)           # accessory placement id on Ctrl+click
     plain_left_click      = Signal()              # any other left click (ends a tree highlight)
+    crosshair_key         = Signal()              # C: View → Crosshair on / off (§187)
 
     def __init__(self, scene: SheetScene, parent: QWidget | None = None) -> None:
         super().__init__(scene, parent)
@@ -266,10 +268,16 @@ class SheetCanvas(QGraphicsView):
         self._v_ruler = _Ruler(_Ruler.VERTICAL,   self)
         self._minimap = _Minimap(self)
 
+        self.crosshair = Crosshair(self)           # View → Crosshair (§187)
+
         # Initial fit
         self.fit_page()
 
     # ── Public API ────────────────────────────────────────────────────────────
+
+    @property
+    def sheet_scene(self) -> SheetScene:
+        return self._scene
 
     def set_sheet_scene(self, scene: SheetScene) -> None:
         """Show a rebuilt scene of the same sheet; zoom (and the caller's centre) are kept."""
@@ -457,6 +465,7 @@ class SheetCanvas(QGraphicsView):
         # Emit cursor position in mm
         sp = self.mapToScene(event.pos())
         self.cursor_moved.emit(sp.x(), sp.y())
+        self.crosshair.move(event.pos())
 
         if self._left_pan_origin is not None and not self._left_panning:
             moved = (event.pos() - self._left_pan_origin).manhattanLength()
@@ -515,6 +524,9 @@ class SheetCanvas(QGraphicsView):
         return super().event(event)
 
     def keyPressEvent(self, event: QKeyEvent) -> None:  # type: ignore[override]
+        if self._scene.markups.editing:         # typing a text markup: F, G, C and Space are its letters (§187)
+            super().keyPressEvent(event)
+            return
         if event.key() == Qt.Key.Key_Space and not event.isAutoRepeat():
             self._space_panning = True
             self._pan_last = self.mapFromGlobal(self.cursor().pos())
@@ -529,10 +541,15 @@ class SheetCanvas(QGraphicsView):
             self._scene.set_show_grid(not self._scene.show_grid)
             event.accept()
             return
+        if event.key() == Qt.Key.Key_C and event.modifiers() == Qt.KeyboardModifier.NoModifier:
+            if not event.isAutoRepeat():
+                self.crosshair_key.emit()
+            event.accept()
+            return
         super().keyPressEvent(event)
 
     def keyReleaseEvent(self, event: QKeyEvent) -> None:  # type: ignore[override]
-        if event.key() == Qt.Key.Key_Space and not event.isAutoRepeat():
+        if event.key() == Qt.Key.Key_Space and self._space_panning and not event.isAutoRepeat():
             self._space_panning = False
             self.setCursor(Qt.CursorShape.ArrowCursor)
             event.accept()
@@ -543,4 +560,18 @@ class SheetCanvas(QGraphicsView):
 
     def scrollContentsBy(self, dx: int, dy: int) -> None:  # type: ignore[override]
         super().scrollContentsBy(dx, dy)
+        if self.crosshair.on:
+            self.viewport().update()       # the lines stay with the pointer, not with the sheet
         self._update_overlays()
+
+    # ── Crosshair (§187) ──────────────────────────────────────────────────────
+
+    def drawForeground(self, painter: QPainter, rect: QRectF) -> None:  # type: ignore[override]
+        super().drawForeground(painter, rect)
+        self.crosshair.paint(painter)
+
+    def viewportEvent(self, event) -> bool:  # type: ignore[override]
+        from PySide6.QtCore import QEvent
+        if event.type() == QEvent.Type.Leave:
+            self.crosshair.move(None)
+        return super().viewportEvent(event)

@@ -177,6 +177,20 @@ in **All Visible Areas** or on the **Target Sheet Only**.
 | Zoom | Mouse wheel; or Shift + two-finger scroll |
 | See the whole page | **F** (View → Fit Page to Window) |
 | Show or hide the grid | **G** (View → Toggle Grid) |
+| Show or hide the crosshair | **C** (View → Crosshair), or its button on the tool strip |
+
+**The crosshair** is two thin lines across the whole sheet window that follow
+the mouse pointer, to see whether items line up: put it on a pin of X1 on the
+left, and look along the line whether X7 on the right sits on it. It moves in
+steps of the snap grid, so a pin on the grid lies exactly on the line; with the
+Wire tool on, it shows the grid point where a click would land. While you drag
+an item it follows the pointer, not the item's pins: drop the item, then check.
+It works on logical and harness sheets, and is never printed or exported.
+**View → Crosshair Look** sets its **Colour** (Standard, or one of the eight
+markup colours) and its **Thickness** (Thin, Medium, Thick), which stays the
+same on screen however far you zoom. Violet or green is easy to tell from the
+wires: red and orange mean something on a sheet (see
+[Preferences](preferences.md#appearance)).
 
 The small map in the bottom right corner of the sheet shows which part of the page you are
 looking at.

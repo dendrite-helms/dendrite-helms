@@ -244,8 +244,9 @@ This is the groundwork for the How-to guide.
   list (and found by its search) and as the **Internal P/N** column of the
   BOMs and exports; a device assembly gets one too. (§140)
 - **Tool strip**: the row of icons under the title bar (§178): File, Edit, the
-  open sheet's drawing tools, Rule Check and Export PDF, Database Editor and
-  Project Navigator; a drawing tool's button stays pressed while it is on.
+  open sheet's drawing tools, the markup tools, the Crosshair, Rule Check and
+  Export PDF, Database Editor and Project Navigator; a drawing tool's button
+  stays pressed while it is on.
   **Customize Tool Strip…** picks and orders the buttons (kept per user);
   View → Show Tool Strip hides it.
 - **Settings file** (`.dhsettings`): project standards, the company frame /
@@ -511,10 +512,11 @@ This is the groundwork for the How-to guide.
   fine. Before a move, the wires going along are listed; moved wires leave
   their loom, and an ID another wire of the target has falls back to the
   automatic one. (§134, §135)
-- **Split Wire Here** (right-click a wire): a small gap at that point; two
+- **Split Wire Here** (right-click a wire): a small gap where you clicked; two
   wires with the same net and properties, the second a new wire ID. Works on
   a straight wire too. **Split Wires Along a Line** (Draw, **K**): drag a
-  line across wires; each is split where the line crosses it. (§134, §135)
+  line across wires; each is split where the line crosses it. (§134, §135,
+  §187)
 - **Rename Harness…**, **Move Everything to Harness ▸**, **Delete Harness**
   (right-click a harness in the Device Tree): renaming changes only the name
   (and, if you like, its harness sheet's); Move Everything moves all its
@@ -644,6 +646,13 @@ This is the groundwork for the How-to guide.
   snap to (0.5 mm), and the **wire snap grid** for wire points (by default
   the same as the snap grid). Set per project or per sheet in Sheet → Grid
   Settings…. (§59, §70)
+- **Crosshair** (View → Crosshair, **C**, or the tool strip): two thin lines
+  across the sheet's window that follow the pointer on the snap grid (with the
+  Wire tool on: the wire snap grid), to see whether items line up. Off to start
+  with, remembered on this computer; never printed or exported. **Crosshair
+  Look** (View) sets the colour — **Standard**, which follows the Appearance, or
+  a markup colour — and the thickness: Thin, Medium or Thick (1, 2 or 3 pixels on
+  the screen at every zoom). (§187, §188)
 
 ## 5. Logical sheets (the schematic)
 

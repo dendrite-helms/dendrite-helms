@@ -123,7 +123,7 @@ Otherwise Dendrite refuses the drawing, or marks the wires red after a move.
 - **Right-click** a wire for:
   - **Wire Properties…**
   - **Delete This Leg**: cuts the wire in two at that leg
-  - **Split Wire Here**: a small gap at that point, giving two wires with the
+  - **Split Wire Here**: a small gap where you clicked, giving two wires with the
     same net and properties; the second gets a new wire ID
   - **Delete Wire**
   - **Assign to Cable…**, **Cut Net Here** and **Separate from Net**, which

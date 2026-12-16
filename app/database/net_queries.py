@@ -472,17 +472,19 @@ def split_wire_at(segment_id: int, x: float, y: float) -> int | None:
 
 
 SPLIT_GAP_MM = 2.0     # Split Wire Here: the gap between the two loose ends
+SPLIT_REACH_MM = 1.5   # how far from the wire's line a click still means this wire (its click area is 1 mm)
 
 
 def split_wire_gap(segment_id: int, x: float, y: float, gap: float = SPLIT_GAP_MM) -> int | None:
     """
-    Split Wire Here (design log §134): cut a wire where its path passes (x, y),
-    leaving a small gap with two loose ends — on any leg, so a straight wire
+    Split Wire Here (design log §134): cut a wire at the point of its path
+    nearest (x, y) — a click is hardly ever exactly on the line (§187) —
+    leaving a small gap with two loose ends, on any leg, so a straight wire
     too. The first part keeps the row and connection; the second gets a copy
     of its properties (as delete_wire_leg does), so a wire ID of its own and
     the same net (a given name stays with both pieces, §128). Returns the
-    second part's id, or None when (x, y) is not on the wire or too near an end,
-    or the wire is a pre-wired conductor (§141).
+    second part's id, or None when (x, y) is farther than SPLIT_REACH_MM from
+    the wire, or the wire is a pre-wired conductor (§141).
     """
     row = db.fetchone("SELECT sheet_id, connection_id FROM wire_segments WHERE id=?", (segment_id,))
     if row is None or is_locked_wire(segment_id):
@@ -491,26 +493,32 @@ def split_wire_gap(segment_id: int, x: float, y: float, gap: float = SPLIT_GAP_M
     if seg is None or len(seg.points) < 2:
         return None
     pts = seg.points
+    nearest: tuple[float, int, float, float] | None = None       # distance, leg, its length, place along it
     for i, (a, b) in enumerate(zip(pts, pts[1:])):
         length = math.hypot(b.x - a.x, b.y - a.y)
-        if length < 1e-9 or not _on_polyline([a, b], x, y, tol=0.05):
+        if length < 1e-9:
             continue
-        ux, uy = (b.x - a.x) / length, (b.y - a.y) / length
-        t = (x - a.x) * ux + (y - a.y) * uy                     # along the leg
-        half = min(gap / 2, length / 4)
-        # Keep clear of the wire's own ends (a loose end stays a loose end, a pin end on its pin).
-        lo = half + (0.0 if i > 0 else half)
-        hi = length - half - (0.0 if i < len(pts) - 2 else half)
-        if hi < lo:
-            return None
-        t = min(max(t, lo), hi)
-        cut_a = Point(round(a.x + ux * (t - half), 6), round(a.y + uy * (t - half), 6))
-        cut_b = Point(round(a.x + ux * (t + half), 6), round(a.y + uy * (t + half), 6))
-        update_wire_segment_points(segment_id, pts[:i + 1] + [cut_a])
-        new_conn = _copy_connection_for_part(seg.connection_id) if seg.connection_id else None
-        return create_wire_segment(WireSegmentData(
-            sheet_id=seg.sheet_id, connection_id=new_conn or 0, points=[cut_b] + pts[i + 1:]))
-    return None
+        t = ((x - a.x) * (b.x - a.x) + (y - a.y) * (b.y - a.y)) / length
+        t = min(max(t, 0.0), length)
+        off = math.hypot(a.x + (b.x - a.x) * t / length - x, a.y + (b.y - a.y) * t / length - y)
+        if nearest is None or off < nearest[0] - 1e-9:
+            nearest = (off, i, length, t)
+    if nearest is None or nearest[0] > SPLIT_REACH_MM:
+        return None
+    _off, i, length, t = nearest
+    a, b = pts[i], pts[i + 1]
+    ux, uy = (b.x - a.x) / length, (b.y - a.y) / length
+    half = min(gap / 2, length / 4)
+    # Keep clear of the wire's own ends (a loose end stays a loose end, a pin end on its pin).
+    lo = half + (0.0 if i > 0 else half)
+    hi = length - half - (0.0 if i < len(pts) - 2 else half)
+    t = max(min(t, hi), lo)                                      # half ≤ length / 4, so lo ≤ hi
+    cut_a = Point(round(a.x + ux * (t - half), 6), round(a.y + uy * (t - half), 6))
+    cut_b = Point(round(a.x + ux * (t + half), 6), round(a.y + uy * (t + half), 6))
+    update_wire_segment_points(segment_id, pts[:i + 1] + [cut_a])
+    new_conn = _copy_connection_for_part(seg.connection_id) if seg.connection_id else None
+    return create_wire_segment(WireSegmentData(
+        sheet_id=seg.sheet_id, connection_id=new_conn or 0, points=[cut_b] + pts[i + 1:]))
 
 
 def _crossing(a: Point, b: Point, p: Point, q: Point) -> Point | None:

@@ -65,6 +65,7 @@
 |---|---|
 | F | Fit Page to Window |
 | G | Toggle Grid |
+| C | Crosshair |
 | Esc | Clear Highlight |
 
 ## Sheet menu

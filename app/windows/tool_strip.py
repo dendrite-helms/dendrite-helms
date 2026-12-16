@@ -7,11 +7,11 @@ Five groups by default (Reset to Standard): File (New, Open, Save) | Edit
 tools, whichever the sheet is) | Sheet (Run Design Rule Check, Export PDF) |
 Data (Database Editor, Project Navigator), with the Markup group (§182: Line,
 Arrow, Rectangle, Circle, Text and the colour button) after the drawing
-tools. Buttons are the menus' own
+tools, then View → Crosshair (§187). Buttons are the menus' own
 commands (a proxy per button follows its command's enabled state), 24 px
 line icons drawn in the Device Tree's style in both looks; a command with no
 drawn icon shows its short name. A drawing tool's button stays pressed while
-the tool is on. Customize Tool Strip… (right-click the strip, or View) picks
+the tool is on, a switch's (Crosshair) while it is on. Customize Tool Strip… (right-click the strip, or View) picks
 and orders the buttons; the choice is kept per user (preferences, "ToolStrip").
 """
 
@@ -30,8 +30,9 @@ from PySide6.QtWidgets import (
 SEPARATOR = "|"
 DRAWING = "@drawing"                      # the open sheet's drawing tools, as one block (§178 C3)
 MARKUP = "@markup"                        # the markup tools and the colour button, as one block (§182)
+CROSSHAIR = "View/Crosshair"              # §187
 STANDARD = ["File/New Project…", "File/Open Project…", "File/Save", SEPARATOR,
-            "Edit/Undo", "Edit/Redo", SEPARATOR, DRAWING, SEPARATOR, MARKUP, SEPARATOR,
+            "Edit/Undo", "Edit/Redo", SEPARATOR, DRAWING, SEPARATOR, MARKUP, SEPARATOR, CROSSHAIR, SEPARATOR,
             "Sheet/Run Design Rule Check", "File/Export PDF…", SEPARATOR,
             "Data/Database Editor", "Data/Project Navigator"]
 
@@ -47,7 +48,7 @@ ICON_OF = {
     "Draw/Place Splice on Segment": "splice", "Draw/Place Accessory (Conduit, Tape, Clamp…)": "accessory",
     "Draw/Select": "select",
     "Draw/Line": "m_line", "Draw/Arrow": "m_arrow", "Draw/Rectangle": "m_rect", "Draw/Circle": "m_ellipse",
-    "Draw/Text": "m_text",
+    "Draw/Text": "m_text", CROSSHAIR: "crosshair",
 }
 
 
@@ -303,6 +304,15 @@ def _draw_reports(p, ink):
         p.drawLine(QPointF(x, 34), QPointF(x, 34 - h))
 
 
+def _draw_crosshair(p, ink):
+    """Two long thin lines crossing, open in the middle."""
+    for a, b in ((5, 19), (29, 43)):
+        p.drawLine(QPointF(a, 24), QPointF(b, 24))
+        p.drawLine(QPointF(24, a), QPointF(24, b))
+    p.setBrush(ink)
+    p.drawEllipse(QPointF(24, 24), 1.5, 1.5)
+
+
 def _draw_m_line(p, ink):
     p.drawLine(QPointF(10, 38), QPointF(38, 10))
 
@@ -353,7 +363,7 @@ _DRAW: dict[str, Callable] = {
     "pdf": _draw_pdf, "print": _draw_print, "database": _draw_database, "navigator": _draw_navigator,
     "release": _draw_release, "reports": _draw_reports,
     "m_line": _draw_m_line, "m_arrow": _draw_m_arrow, "m_rect": _draw_m_rect, "m_ellipse": _draw_m_ellipse,
-    "m_text": _draw_m_text,
+    "m_text": _draw_m_text, "crosshair": _draw_crosshair,
 }
 
 
@@ -375,12 +385,21 @@ def saved_items() -> list[str]:
         items[at:at] = [SEPARATOR, MARKUP]
         qs.setValue("items", items)
     qs.setValue("markup_offered", True)
+    if CROSSHAIR not in items and qs.value("crosshair_offered") in (None, False, "false", "0", 0):
+        # The same for the Crosshair button (§187), after the markup tools.
+        at = next((items.index(x) + 1 for x in (MARKUP, DRAWING) if x in items), len(items))
+        items[at:at] = [SEPARATOR, CROSSHAIR]
+        qs.setValue("items", items)
+    qs.setValue("crosshair_offered", True)
     return items
 
 
 def save_items(items: list[str]) -> None:
     from app.utils.settings import app_settings
-    app_settings("ToolStrip").setValue("items", list(items))
+    qs = app_settings("ToolStrip")
+    qs.setValue("items", list(items))
+    for group in ("markup_offered", "crosshair_offered"):      # the user saw them: removed, they stay away
+        qs.setValue(group, True)
 
 
 class ToolStrip(QToolBar):
@@ -414,7 +433,7 @@ class ToolStrip(QToolBar):
         kind = ICON_OF.get(cid)
         if kind:
             proxy.setIcon(icon(kind))
-        proxy.setCheckable(drawing)
+        proxy.setCheckable(drawing or original.isCheckable())
         proxy.triggered.connect(lambda _c=False, o=original: o.trigger())
 
         def follow() -> None:
@@ -423,6 +442,8 @@ class ToolStrip(QToolBar):
             if now and now != proxy.text():                # Undo → "Undo Move — A10"
                 proxy.setText(now)
                 proxy.setToolTip(f"{now} ({key})" if key else now)
+            if original.isCheckable():                # a switch (View → Crosshair): pressed while it is on
+                proxy.setChecked(original.isChecked())
             if drawing:                               # the open sheet's tools only (§178 point 2)
                 proxy.setVisible(original.isEnabled())
         original.changed.connect(follow)
